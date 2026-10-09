@@ -1,352 +1,459 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="description" content="NONE - Simple communication for non-verbal people. Free and open source AAC app with customizable boards.">
-    <meta name="keywords" content="AAC, autism, augmentative communication, non-verbal, free app, open source">
-    <meta name="author" content="Guillermo Quinteros">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>None · Simple communication for non-verbal autistic kids</title>
+<meta name="description" content="Free Android app (AAC) with picture buttons and your own recorded voice, for non-verbal autistic children. Works offline, no ads, no tracking.">
+<link rel="canonical" href="https://noneapp.org/">
+<link rel="alternate" hreflang="en" href="https://noneapp.org/">
+<link rel="alternate" hreflang="es" href="https://noneapp.org/es/">
+<link rel="alternate" hreflang="pt" href="https://noneapp.org/pt/">
+<link rel="alternate" hreflang="fr" href="https://noneapp.org/fr/">
+<link rel="alternate" hreflang="x-default" href="https://noneapp.org/">
+<meta name="theme-color" content="#FFF4E0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="None">
+<meta property="og:title" content="None · Simple communication for non-verbal autistic kids">
+<meta property="og:description" content="Free Android app (AAC) with picture buttons and your own recorded voice, for non-verbal autistic children. Works offline, no ads, no tracking.">
+<meta property="og:url" content="https://noneapp.org/">
+<meta property="og:image" content="https://noneapp.org/img/og-en.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="A tablet with six picture buttons; a finger taps the juice button and the tablet says “Juice!”">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="es_LA">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="fr_FR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="None · Simple communication for non-verbal autistic kids">
+<meta name="twitter:description" content="Free Android app (AAC) with picture buttons and your own recorded voice, for non-verbal autistic children. Works offline, no ads, no tracking.">
+<meta name="twitter:image" content="https://noneapp.org/img/og-en.jpg">
+<link rel="icon" href="favicon.png">
+<link rel="apple-touch-icon" href="img/icon.png">
+<link rel="preload" href="fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{"@context": "https://schema.org", "@type": "SoftwareApplication", "name": "None", "description": "Free Android app (AAC) with picture buttons and your own recorded voice, for non-verbal autistic children. Works offline, no ads, no tracking.", "url": "https://noneapp.org/", "inLanguage": "en", "image": "https://noneapp.org/img/icon.png", "operatingSystem": "Android 8.0+", "softwareVersion": "0.1", "applicationCategory": "EducationalApplication", "isAccessibleForFree": true, "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, "downloadUrl": "https://github.com/gmoqa/none/releases/latest", "codeRepository": "https://github.com/gmoqa/none"}</script>
+<style>
+  @font-face { font-family: "Nunito"; src: url("fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+  /* Misma piel que Shusher; None usa el verde de su app como acento. */
+  :root {
+    --bg: #FFF4E0; --card: #FFFFFF; --ink: #33303F; --muted: #6E6A7C;
+    --calm: #3B7A0A; /* botones y enlaces: contraste AA con texto blanco y sobre el crema */
+    --leaf: #72C604; /* el verde de la app: íconos y detalles decorativos */
+    --track: #F6EAD3; --night: #0F2438;
+    --quiet: #D3ECFA; --sprout: #E3F5CF; --pink: #FFD6E0; --yellow: #FFE9A8; --lilac: #E8E4F0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 "Nunito", system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--calm); }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 .45em; font-weight: 900; }
+  h2 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); }
+  .i { width: 1em; height: 1em; fill: currentColor; vertical-align: middle; flex: none; }
+  .center { text-align: center; }
+  .card { background: var(--card); border: 3px solid var(--ink); border-radius: 28px; }
 
-    <!-- Open Graph / Facebook -->
-    <meta property="og:type" content="website">
-    <meta property="og:url" content="https://noneapp.org/">
-    <meta property="og:site_name" content="NONE">
-    <meta property="og:title" content="NONE - Communication for non-verbal people">
-    <meta property="og:description" content="Customizable cards with images and audio. Free and open source, forever.">
-    <meta property="og:image" content="https://noneapp.org/assets/og-image.png">
-    <meta property="og:image:width" content="1200">
-    <meta property="og:image:height" content="630">
-    <meta property="og:image:alt" content="NONE - Augmentative communication application for autistic people">
-    <meta property="og:image:type" content="image/png">
-    <meta property="og:locale" content="en_US">
-    <meta property="og:locale:alternate" content="es_ES">
-    <meta property="og:locale:alternate" content="pt_BR">
-    <meta property="og:locale:alternate" content="fr_FR">
-    <meta property="og:locale:alternate" content="de_DE">
+  /* --- encabezado --- */
+  header.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; position: relative; z-index: 20; }
+  header.top > a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+  header.top .logo { width: 44px; height: 44px; border-radius: 12px; }
+  header.top strong { font-size: 1.35rem; font-weight: 900; }
+  header.top nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+  header.top nav > a { color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; }
+  /* Idioma: enlaces a la página de cada idioma (funciona sin JavaScript; el JS solo abre y cierra). */
+  .lang { position: relative; }
+  .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; cursor: pointer;
+    font: inherit; font-weight: 800; font-size: .9rem; color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 999px; }
+  .lang-btn .i { font-size: 22px; }
+  .flag { width: 24px; height: 18px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; min-width: 190px; margin: 0; padding: 6px;
+    list-style: none; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 18px 36px -18px rgba(15,36,56,.5); }
+  .lang-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
+    color: var(--ink); font-weight: 800; text-decoration: none; }
+  .lang-menu a:hover { background: var(--track); }
+  .lang-menu a[aria-current="page"] { background: var(--sprout); }
 
-    <!-- Twitter -->
-    <meta property="twitter:card" content="summary_large_image">
-    <meta property="twitter:site" content="@noneapp">
-    <meta property="twitter:creator" content="@gmoqa">
-    <meta property="twitter:url" content="https://noneapp.org/">
-    <meta property="twitter:title" content="NONE - Communication for non-verbal people">
-    <meta property="twitter:description" content="Customizable cards with images and audio. Free and open source, forever.">
-    <meta property="twitter:image" content="https://noneapp.org/assets/og-image.png">
-    <meta property="twitter:image:alt" content="NONE - Augmentative communication application for autistic people">
+  /* --- portada --- */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 40px 0 0; }
+  #how { padding-top: 32px; }
+  .hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.5rem); }
+  .hero .lead { font-size: 1.3rem; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 900; font-size: 1.05rem;
+    text-decoration: none; color: #fff; background: var(--calm); border: 3px solid var(--ink);
+  }
+  .btn.ghost { background: var(--card); color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-weight: 700; font-size: .95rem; }
+  .facts span { display: inline-flex; align-items: center; gap: 4px; }
+  .facts .i { color: var(--leaf); font-size: 22px; }
 
-    <title>NONE - Simple communication for non-verbal people</title>
+  /* Tablet dibujada: el tablero de None con sus seis botones de ejemplo; se toca el jugo y la tablet lo dice. */
+  .tablet { position: relative; padding: 14px; background: var(--ink); border-radius: 36px; box-shadow: 0 34px 60px -30px rgba(15,36,56,.55); }
+  .screen { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #FBFAF6;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4%; padding: 5%; }
+  .tile { position: relative; min-width: 0; min-height: 0; border-radius: 18px; border: 3px solid var(--ink); overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; padding: 10% 8% 4%; }
+  .tile img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+  .tile b { padding-top: 4px; font-weight: 900; font-size: clamp(.7rem, 1.3vw, 1rem); line-height: 1.2; text-align: center; }
+  /* Tonos suaves de los colores que usa la app para cada botón. */
+  .c-juice { background: var(--quiet); } .c-fruits { background: var(--sprout); } .c-park { background: #E9F1DC; }
+  .c-cookie { background: #FCE3D6; } .c-school { background: #DCE8F4; } .c-diaper { background: var(--lilac); }
+  .screen .c-juice { z-index: 1; }
+  /* El dedo y la burbuja con la palabra, sobre el botón de jugo. */
+  .finger { position: absolute; left: 21%; top: 31%; z-index: 2; font-size: clamp(36px, 6vw, 64px); color: var(--ink);
+    filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff); }
+  .bubble {
+    position: absolute; left: 30%; top: 6%; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px 6px 12px;
+    background: #fff; border: 3px solid var(--ink); border-radius: 999px; font-weight: 900; font-size: clamp(1.1rem, 2.2vw, 1.6rem); color: var(--ink);
+  }
+  .bubble .i { color: var(--calm); font-size: 1.2em; }
 
-    <!-- Google Fonts - Inter (optimized with font-display) -->
-    <link rel="preconnect" href="https://fonts.googleapis.com" crossorigin>
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap"></noscript>
+  /* Entrada de la portada: los textos suben uno tras otro, luego el dedo toca el jugo y aparece la palabra.
+     Sin movimiento si el sistema lo pide: se ve directo el estado final. */
+  @media (prefers-reduced-motion: no-preference) {
+    header.top, .hero > div:first-child > *, .tablet, #how .intro { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+    .hero > div:first-child > :nth-child(1) { animation-delay: .1s; }
+    .hero > div:first-child > :nth-child(2) { animation-delay: .25s; }
+    .hero > div:first-child > :nth-child(3) { animation-delay: .4s; }
+    .hero > div:first-child > :nth-child(4) { animation-delay: .55s; }
+    .tablet { animation-delay: .35s; }
+    #how .intro { animation-delay: .7s; }
+    .finger { animation: reach .9s 1.2s cubic-bezier(.3, .9, .4, 1) both; }
+    .screen .c-juice { animation: press .35s 2s ease-in-out both; }
+    .bubble { animation: say .5s 2.2s cubic-bezier(.3, 1.6, .5, 1) both; }
+  }
+  .step.wait { opacity: 0; }
+  .step.in { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes reach { from { opacity: 0; transform: translate(60%, 70%); } }
+  @keyframes press { 50% { transform: scale(.92); } }
+  @keyframes say { from { opacity: 0; transform: scale(.4) rotate(-8deg); } }
 
-    <!-- Critical CSS inlined for immediate render -->
-    <style>
-        /* Critical CSS - Above-the-fold styles only */:root{--color-primary:#4f46e5;--color-primary-dark:#4338ca;--color-primary-light:#6366f1;--color-secondary:#a78bfa;--color-text-primary:#0f172a;--color-text-secondary:#475569;--font-primary:-apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen', 'Ubuntu', 'Cantarell', sans-serif;--font-display:-apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;--spacing-xs:8px;--spacing-sm:16px;--spacing-md:24px;--spacing-lg:32px;--spacing-xl:48px;--spacing-xxl:64px;--transition:all 0.3s cubic-bezier(0.4, 0, 0.2, 1);--transition-fast:all 0.15s cubic-bezier(0.4, 0, 0.2, 1);}*{margin:0;padding:0;box-sizing:border-box;}html{scroll-behavior:smooth;font-size:18px;}body{font-family:var(--font-primary);color:var(--color-text-primary);background-color:#ffffff;line-height:1.7;-webkit-font-smoothing:antialiased;}.skip-link{position:absolute;top:-100px;left:0;background:#6366f1;color:white;padding:12px 24px;text-decoration:none;z-index:10000;font-weight:600;border-radius:0 0 8px 0;transition:top 0.3s;}.skip-link:focus{top:0;outline:3px solid #fff;outline-offset:3px;}.sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0, 0, 0, 0);white-space:nowrap;border:0;}.container{max-width:1400px;margin:0 auto;padding:0 var(--spacing-xl);}header[role="banner"]{position:relative;width:100%;}header[role="banner"] nav{position:relative;max-width:1400px;margin:0 auto;padding:0 var(--spacing-xl);height:80px;}.github-star-button{position:absolute;top:24px;right:calc(var(--spacing-xl) + 165px);display:inline-flex;align-items:center;gap:10px;background-color:transparent;color:#24292f;border:1px solid rgba(27, 31, 36, 0.15);padding:10px 16px;border-radius:6px;text-decoration:none;font-size:16px;font-weight:600;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;line-height:1;height:40px;z-index:10;transition:var(--transition-fast);}.github-star-button svg{flex-shrink:0;}.language-selector{position:absolute;top:24px;right:var(--spacing-xl);z-index:1001;}.language-button{display:inline-flex;align-items:center;gap:10px;background-color:transparent;color:#24292f;border:1px solid rgba(27, 31, 36, 0.15);padding:10px 16px;border-radius:6px;font-size:16px;font-weight:600;font-family:-apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;line-height:1;height:40px;cursor:pointer;transition:var(--transition-fast);}.flag-icon{width:20px;height:20px;object-fit:contain;border-radius:50%;flex-shrink:0;display:block;}.language-dropdown{position:absolute;top:calc(100% + 8px);right:0;background:white;border:1px solid rgba(27, 31, 36, 0.15);border-radius:6px;box-shadow:0 8px 24px rgba(140, 149, 159, 0.2);min-width:220px;overflow:hidden;opacity:0;visibility:hidden;transform:translateY(-8px);transition:all 0.2s ease;}.hero{padding:calc(var(--spacing-xxl) * 1.5) 0;background:#ffffff;position:relative;overflow:hidden;display:flex;align-items:center;min-height:700px;}.hero .container{display:grid;grid-template-columns:1fr 1fr;gap:var(--spacing-xxl);align-items:center;position:relative;z-index:1;width:100%;}.hero-content{width:100%;max-width:100%;text-align:left;padding:0;}.hero-logo{display:flex;align-items:center;gap:var(--spacing-md);margin-top:-300px;margin-bottom:calc(-1 * var(--spacing-xxl) * 1.5);margin-left:var(--spacing-xl);min-height:400px;width:400px;}.hero-subtitle{font-size:clamp(28px, 3.5vw, 42px);font-weight:800;color:var(--color-text-primary);margin-bottom:var(--spacing-md);line-height:1.3;letter-spacing:-0.02em;}.hero-description{font-size:20px;color:var(--color-text-secondary);margin-bottom:var(--spacing-xl);line-height:1.8;max-width:100%;}.highlight{background:linear-gradient(180deg, transparent 10%, #fef08a 10%);padding:2px 6px;border-radius:2px;font-weight:800;font-size:1.1em;color:var(--color-text-primary);position:relative;display:inline-block;line-height:1.3;}.hero-cta{display:flex;gap:var(--spacing-md);flex-wrap:wrap;align-items:center;margin-bottom:var(--spacing-lg);justify-content:flex-start;}.store-badge{display:inline-flex;align-items:center;justify-content:center;transition:var(--transition);border-radius:10px;overflow:hidden;height:56px;width:168px;}.store-badge img{display:block;height:100%;width:100%;object-fit:cover;object-position:center;border-radius:10px;}.store-badge img[src*="google-play-badge"]{transform:scale(1.2);}.store-badge-wrapper{position:relative;display:inline-flex;align-items:center;justify-content:center;}.status-badge{position:absolute;bottom:-14px;left:50%;transform:translateX(-50%);color:white;padding:4px 12px;border-radius:12px;font-size:12px;font-weight:700;white-space:nowrap;box-shadow:0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);z-index:2;}.status-badge-green{background:linear-gradient(135deg, #10b981 0%, #059669 100%);}.status-badge-yellow{background:linear-gradient(135deg, #fbbf24 0%, #f59e0b 100%);}@media (min-width:577px) and (max-width:768px){.hero-cta{align-items:center!important;justify-content:center!important;} .store-badges-row{justify-content:center!important;}}@media (max-width:768px){.hero .container{grid-template-columns:1fr;gap:var(--spacing-lg);} .hero{min-height:auto;padding:var(--spacing-xl) 0;} .hero-content{text-align:center;} .github-star-button{position:fixed;top:var(--spacing-sm);right:auto;left:var(--spacing-sm);font-size:13px;padding:8px 12px;height:36px;z-index:1001;gap:6px;} .language-selector{position:fixed;top:var(--spacing-sm);right:var(--spacing-sm);} .language-button{height:36px;padding:8px 12px;font-size:13px;} .store-badge-wrapper{margin-bottom:24px;} .status-badge{bottom:-20px;font-size:10px;padding:4px 10px;}}
-    </style>
+  section { padding: 64px 0; }
+  .intro { max-width: 640px; margin: 0 auto 40px; }
 
-    <!-- Load full CSS asynchronously -->
-    <link rel="stylesheet" href="styles.css" media="print" onload="this.media='all'">
-    <noscript><link rel="stylesheet" href="styles.css"></noscript>
-    <link rel="icon" type="image/png" href="assets/favicon.png">
-    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
-    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
-    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
-    <link rel="manifest" href="/manifest.json">
-    <meta name="theme-color" content="#4f46e5">
-    <link rel="preload" href="assets/none_splash.json" as="fetch" crossorigin>
-    <link rel="alternate" hreflang="en" href="https://noneapp.org/">
-    <link rel="alternate" hreflang="es" href="https://noneapp.org/es/">
-    <link rel="alternate" hreflang="pt" href="https://noneapp.org/pt/">
-    <link rel="alternate" hreflang="fr" href="https://noneapp.org/fr/">
-    <link rel="alternate" hreflang="de" href="https://noneapp.org/de/">
-    <link rel="alternate" hreflang="x-default" href="https://noneapp.org/">
+  /* --- cómo funciona --- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { padding: 28px; }
+  .step .art { height: 120px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 20px; background: var(--sprout); overflow: hidden; }
+  .step:nth-child(2) .art { background: var(--yellow); }
+  .step:nth-child(3) .art { background: var(--pink); }
+  .step .art .i { font-size: 72px; color: var(--calm); }
+  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 50%;
+    background: var(--calm); color: #fff; font-weight: 900; font-size: 1rem; border: 3px solid var(--ink); vertical-align: middle; }
+  .step h3 { display: inline; vertical-align: middle; }
+  .step p { color: var(--muted); margin: 12px 0 0; }
+  /* Ondas de voz junto al micrófono. */
+  .wave { display: flex; align-items: center; gap: 6px; height: 56px; margin-left: 8px; }
+  .wave i { width: 8px; border-radius: 99px; background: var(--ink); }
+  .wave i:nth-child(1) { height: 30%; } .wave i:nth-child(2) { height: 70%; } .wave i:nth-child(3) { height: 100%; }
+  .wave i:nth-child(4) { height: 55%; } .wave i:nth-child(5) { height: 25%; }
+  .art .row-art { display: flex; align-items: center; }
+  .mini-tile { width: 92px; height: 92px; border-radius: 18px; border: 3px solid var(--ink); background: var(--quiet); display: grid; place-items: center; }
+  .mini-tile img { width: 64px; height: 64px; }
+
+  /* --- para familias --- */
+  .rows { display: grid; gap: 64px; }
+  .row { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  .row.flip .media { order: -1; }
+  .row h3 { font-size: 1.6rem; }
+  .row p { color: var(--muted); font-size: 1.15rem; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .board .tile { aspect-ratio: 1; }
+  .board .tile.add { justify-content: center; background: var(--card); font-weight: 900; font-size: 2rem; color: var(--muted); border-style: dashed; }
+  /* Tablet en modo uso con el botón casi invisible en la esquina para abrir los ajustes. */
+  .calm-board { position: relative; padding: 12px; background: var(--ink); border-radius: 30px; overflow: hidden; }
+  .calm-board .screen { aspect-ratio: 16 / 10; }
+  .calm-board .tile b { font-size: .85rem; }
+  .corner { position: absolute; right: 6%; bottom: 9%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(51,48,63,.2); z-index: 2; }
+  .corner::before, .corner::after { content: ""; position: absolute; inset: -40%; border: 3px solid var(--calm); border-radius: 50%; }
+  .corner::after { inset: -70%; opacity: .5; }
+  .backup { padding: 32px; display: grid; justify-items: center; gap: 18px; }
+  .backup .i { font-size: 88px; color: var(--calm); }
+  .backup .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .backup .pills span { padding: 10px 22px; border: 3px solid var(--ink); border-radius: 999px; font-weight: 900; }
+  .backup .pills span:first-child { background: var(--sprout); }
+
+  /* --- historia --- */
+  .story { max-width: 760px; margin: 0 auto; padding: 48px; }
+  .story .kicker { color: var(--calm); font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+  .story p { font-size: 1.15rem; }
+  .story .sign { display: flex; align-items: center; gap: 10px; margin: 24px 0 0; color: var(--muted); font-weight: 800; }
+  .story .sign .i { color: #E8684A; font-size: 26px; }
+
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .strip div { padding: 20px; text-align: center; font-weight: 800; }
+  .strip .i { display: block; font-size: 40px; margin: 0 auto 8px; color: var(--calm); }
+
+  .privacy { background: var(--night); color: #F1EDE4; border-radius: 32px; padding: 48px; border: 3px solid var(--ink); text-align: center; }
+  .privacy p { color: #B9C2CC; max-width: 40em; margin: 0 auto; font-size: 1.1rem; }
+
+  /* --- descargar --- */
+  .get { padding: 48px; text-align: center; }
+  .get ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 28px 0 32px; counter-reset: s; text-align: left; }
+  .get li { counter-increment: s; padding: 20px; border-radius: 20px; background: var(--bg); color: var(--muted); }
+  .get li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px;
+    border-radius: 50%; background: var(--calm); color: #fff; font-weight: 900; border: 3px solid var(--ink); }
+  .get .dev { margin: 18px 0 0; font-size: .95rem; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .95rem; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+  footer img { width: 32px; height: 32px; border-radius: 8px; }
+  footer .made { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  footer .links { display: flex; gap: 20px; }
+  footer .links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 800; text-decoration: none; }
+  footer .links a:hover { color: var(--ink); }
+  footer .links .i { font-size: 20px; }
+
+  @media (max-width: 860px) {
+    .hero, .row, .steps, .get ol { grid-template-columns: 1fr; }
+    .row.flip .media { order: 0; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 8px 0 8px; gap: 28px; }
+    header.top nav > a { display: none; }
+    footer { justify-content: center; text-align: center; }
+    footer .made { margin: 0; }
+    .buttons .btn, .get .btn { display: block; flex: 1 1 100%; text-align: center; }
+    .privacy, .get, .story { padding: 28px 20px; }
+    section { padding: 36px 0; }
+    .intro { margin-bottom: 24px; }
+    .rows { gap: 40px; }
+    .row { gap: 18px; }
+    .row h3 { font-size: 1.4rem; }
+    .screen { border-radius: 18px; }
+    .tile { border-radius: 12px; border-width: 2px; }
+    .step { display: grid; grid-template-columns: 84px 1fr; column-gap: 16px; align-items: center; padding: 18px; }
+    .step .art { height: 84px; margin: 0; }
+    .step .art .i { font-size: 44px; }
+    .wave { display: none; }
+    .mini-tile { width: 60px; height: 60px; border-radius: 12px; }
+    .mini-tile img { width: 40px; height: 40px; }
+    .step p { margin: 4px 0 0; font-size: .98rem; }
+    .step h3 { font-size: 1.2rem; }
+    .step .num { width: 28px; height: 28px; font-size: .9rem; }
+    .get ol { gap: 10px; margin: 20px 0 24px; }
+    .get li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; }
+    .get li::before { flex: none; margin: 0; }
+    .strip div { padding: 16px 10px; }
+    .board { gap: 8px; }
+    .board .tile b { font-size: .75rem; }
+  }
+</style>
 </head>
 <body>
-    <!-- Skip Link for keyboard accessibility -->
-    <a href="#main-content" class="skip-link">Skip to main content</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-block" viewBox="0 -960 960 960"><path d="M324-111.5Q251-143 197-197t-85.5-127Q80-397 80-480t31.5-156Q143-709 197-763t127-85.5Q397-880 480-880t156 31.5Q709-817 763-763t85.5 127Q880-563 880-480t-31.5 156Q817-251 763-197t-127 85.5Q563-80 480-80t-156-31.5ZM480-160q54 0 104-17.5t92-50.5L228-676q-33 42-50.5 92T160-480q0 134 93 227t227 93Zm252-124q33-42 50.5-92T800-480q0-134-93-227t-227-93q-54 0-104 17.5T284-732l448 448ZM480-480Z"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="m382-354 339-339q12-12 28-12t28 12q12 12 12 28.5T777-636L410-268q-12 12-28 12t-28-12L182-440q-12-12-11.5-28.5T183-497q12-12 28.5-12t28.5 12l142 143Z"/></symbol><symbol id="i-code" viewBox="0 -960 960 960"><path d="m193-479 155 155q11 11 11 28t-11 28q-11 11-28 11t-28-11L108-452q-6-6-8.5-13T97-480q0-8 2.5-15t8.5-13l184-184q12-12 28.5-12t28.5 12q12 12 12 28.5T349-635L193-479Zm574-2L612-636q-11-11-11-28t11-28q11-11 28-11t28 11l184 184q6 6 8.5 13t2.5 15q0 8-2.5 15t-8.5 13L668-268q-12 12-28 11.5T612-269q-12-12-12-28.5t12-28.5l155-155Z"/></symbol><symbol id="i-expand_more" viewBox="0 -960 960 960"><path d="M480-362q-8 0-15-2.5t-13-8.5L268-557q-11-11-11-28t11-28q11-11 28-11t28 11l156 156 156-156q11-11 28-11t28 11q11 11 11 28t-11 28L508-373q-6 6-13 8.5t-15 2.5Z"/></symbol><symbol id="i-favorite" viewBox="0 -960 960 960"><path d="M451.5-152q-14.5-5-25.5-16l-69-63q-106-97-191.5-192.5T80-634q0-94 63-157t157-63q53 0 100 22.5t80 61.5q33-39 80-61.5T660-854q94 0 157 63t63 157q0 115-85 211T602-230l-68 62q-11 11-25.5 16t-28.5 5q-14 0-28.5-5ZM442-690q-29-41-62-62.5T300-774q-60 0-100 40t-40 100q0 52 37 110.5T285.5-410q51.5 55 106 103t88.5 79q34-31 88.5-79t106-103Q726-465 763-523.5T800-634q0-60-40-100t-100-40q-47 0-80 21.5T518-690q-7 10-17 15t-21 5q-11 0-21-5t-17-15Zm38 189Z"/></symbol><symbol id="i-folder_zip" viewBox="0 -960 960 960"><path d="M640-480v-80h80v80h-80Zm0 80h-80v-80h80v80Zm0 80v-80h80v80h-80ZM447-640l-80-80H160v480h400v-80h80v80h160v-400H640v80h-80v-80H447ZM160-160q-33 0-56.5-23.5T80-240v-480q0-33 23.5-56.5T160-800h207q16 0 30.5 6t25.5 17l57 57h320q33 0 56.5 23.5T880-640v400q0 33-23.5 56.5T800-160H160Zm0-80v-480 480Z"/></symbol><symbol id="i-language" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.5-86Q143-252 111.5-325T80-480q0-83 31.5-155.5t86-127Q252-817 325-848.5T480-880q83 0 155.5 31.5t127 86q54.5 54.5 86 127T880-480q0 82-31.5 155t-86 127.5q-54.5 54.5-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.5-68.5T322-320H204q29 50 72.5 87t99.5 55Zm208 0q56-18 99.5-55t72.5-87H638q-9 38-22.5 73.5T584-178ZM170-400h136q-3-20-4.5-39.5T300-480q0-21 1.5-40.5T306-560H170q-5 20-7.5 39.5T160-480q0 21 2.5 40.5T170-400Zm216 0h188q3-20 4.5-39.5T580-480q0-21-1.5-40.5T574-560H386q-3 20-4.5 39.5T380-480q0 21 1.5 40.5T386-400Zm268 0h136q5-20 7.5-39.5T800-480q0-21-2.5-40.5T790-560H654q3 20 4.5 39.5T660-480q0 21-1.5 40.5T654-400Zm-16-240h118q-29-50-72.5-87T584-782q18 33 31.5 68.5T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.5-73.5T376-782q-56 18-99.5 55T204-640Z"/></symbol><symbol id="i-mic" viewBox="0 -960 960 960"><path d="M395-435q-35-35-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35q-50 0-85-35Zm85-205Zm-40 480v-83q-92-13-157.5-78T203-479q-2-17 9-29t28-12q17 0 28.5 11.5T284-480q14 70 69.5 115T480-320q72 0 127-45.5T676-480q4-17 15.5-28.5T720-520q17 0 28 12t9 29q-14 91-79 157t-158 79v83q0 17-11.5 28.5T480-120q-17 0-28.5-11.5T440-160Zm68.5-331.5Q520-503 520-520v-240q0-17-11.5-28.5T480-800q-17 0-28.5 11.5T440-760v240q0 17 11.5 28.5T480-480q17 0 28.5-11.5Z"/></symbol><symbol id="i-photo_camera" viewBox="0 -960 960 960"><path d="M480-260q75 0 127.5-52.5T660-440q0-75-52.5-127.5T480-620q-75 0-127.5 52.5T300-440q0 75 52.5 127.5T480-260Zm0-80q-42 0-71-29t-29-71q0-42 29-71t71-29q42 0 71 29t29 71q0 42-29 71t-71 29ZM160-120q-33 0-56.5-23.5T80-200v-480q0-33 23.5-56.5T160-760h126l50-54q11-12 26.5-19t32.5-7h170q17 0 32.5 7t26.5 19l50 54h126q33 0 56.5 23.5T880-680v480q0 33-23.5 56.5T800-120H160Zm0-80h640v-480H638l-73-80H395l-73 80H160v480Zm320-240Z"/></symbol><symbol id="i-touch_app" viewBox="0 -960 960 960"><path d="M419-80q-28 0-52.5-12T325-126L124-381q-8-9-7-21.5t9-20.5q20-21 48-25t52 11l74 45v-328q0-17 11.5-28.5T340-760q17 0 29 11.5t12 28.5v400q0 23-20.5 34.5T320-286l-36-22 104 133q6 7 14 11t17 4h221q33 0 56.5-23.5T720-240v-160q0-17-11.5-28.5T680-440H501q-17 0-28.5-11.5T461-480q0-17 11.5-28.5T501-520h179q50 0 85 35t35 85v160q0 66-47 113T640-80H419Zm83-260Zm-23-260q-17 0-28.5-11.5T439-640q0-2 5-20 8-14 12-28.5t4-31.5q0-50-35-85t-85-35q-50 0-85 35t-35 85q0 17 4 31.5t12 28.5q3 5 4 10t1 10q0 17-11 28.5T202-600q-11 0-20.5-6T167-621q-13-22-20-47t-7-52q0-83 58.5-141.5T340-920q83 0 141.5 58.5T540-720q0 27-7 52t-20 47q-5 9-14 15t-20 6Z"/></symbol><symbol id="i-volume_up" viewBox="0 -960 960 960"><path d="M760-481q0-83-44-151.5T598-735q-15-7-22-21.5t-2-29.5q6-16 21.5-23t31.5 0q97 43 155 131.5T840-481q0 108-58 196.5T627-153q-16 7-31.5 0T574-176q-5-15 2-29.5t22-21.5q74-34 118-102.5T760-481ZM280-360H160q-17 0-28.5-11.5T120-400v-160q0-17 11.5-28.5T160-600h120l132-132q19-19 43.5-8.5T480-703v446q0 27-24.5 37.5T412-228L280-360Zm380-120q0 42-19 79.5T591-339q-10 6-20.5.5T560-356v-250q0-12 10.5-17.5t20.5.5q31 25 50 63t19 80ZM400-606l-86 86H200v80h114l86 86v-252ZM300-480Z"/></symbol></svg>
+<div class="wrap">
+<header class="top">
+  <a href=""><img class="logo" src="img/logo.webp" width="44" height="44" alt=""><strong>None</strong></a>
+  <nav>
+    <a href="#how">How it works</a>
+    <a href="#families">For families</a>
+    <a href="#get">Download</a>
+    <div class="lang">
+      <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+        <img class="flag" src="img/flags/gb.webp" width="24" height="18" alt=""><span>EN</span>
+        <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" hidden>
+          <li><a href="" hreflang="en" lang="en" aria-current="page"><img class="flag" src="img/flags/gb.webp" width="24" height="18" alt="" loading="lazy">English</a></li>
+          <li><a href="es/" hreflang="es" lang="es"><img class="flag" src="img/flags/es.webp" width="24" height="18" alt="" loading="lazy">Español</a></li>
+          <li><a href="pt/" hreflang="pt" lang="pt"><img class="flag" src="img/flags/br.webp" width="24" height="18" alt="" loading="lazy">Português</a></li>
+          <li><a href="fr/" hreflang="fr" lang="fr"><img class="flag" src="img/flags/fr.webp" width="24" height="18" alt="" loading="lazy">Français</a></li>
+      </ul>
+    </div>
+  </nav>
+</header>
 
-    <!-- Main header -->
-    <header role="banner">
-        <nav aria-label="Main navigation">
-            <!-- GitHub Star Button -->
-            <a href="https://github.com/gmoqa/none" class="github-star-button" target="_blank" rel="noopener">
-                <svg height="20" aria-hidden="true" viewBox="0 0 16 16" version="1.1" width="20" fill="currentColor">
-                    <path d="M8 0c4.42 0 8 3.58 8 8a8.013 8.013 0 0 1-5.45 7.59c-.4.08-.55-.17-.55-.38 0-.27.01-1.13.01-2.2 0-.75-.25-1.23-.54-1.48 1.78-.2 3.65-.88 3.65-3.95 0-.88-.31-1.59-.82-2.15.08-.2.36-1.02-.08-2.12 0 0-.67-.22-2.2.82-.64-.18-1.32-.27-2-.27-.68 0-1.36.09-2 .27-1.53-1.03-2.2-.82-2.2-.82-.44 1.1-.16 1.92-.08 2.12-.51.56-.82 1.28-.82 2.15 0 3.06 1.86 3.75 3.64 3.95-.23.2-.44.55-.51 1.07-.46.21-1.61.55-2.33-.66-.15-.24-.6-.83-1.23-.82-.67.01-.27.38.01.53.34.19.73.9.82 1.13.16.45.68 1.31 2.69.94 0 .67.01 1.3.01 1.49 0 .21-.15.45-.55.38A7.995 7.995 0 0 1 0 8c0-4.42 3.58-8 8-8Z"></path>
-                </svg>
-                <span>Star on GitHub</span>
-                <span class="sr-only"> (opens in new tab)</span>
-            </a>
+<main>
+  <div class="hero">
+    <div>
+      <h1>Simple communication for non-verbal autistic kids</h1>
+      <p class="lead">A board of buttons with photos and your voice. Your child taps the picture of what they want and the tablet says it out loud, in the voice of someone they love. No menus, no distractions.</p>
+      <div class="buttons">
+        <a class="btn" href="#get">Download for Android</a>
+        <a class="btn ghost" href="#how">See how it works</a>
+      </div>
+      <div class="facts">
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Free</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>No internet</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>Android 8+</span>
+      </div>
+    </div>
+    <div class="tablet" role="img" aria-label="A tablet with six picture buttons; a finger taps the juice button and the tablet says “Juice!”">
+      <div class="screen">
+<div class="tile c-juice"><img src="img/cards/juice.webp" width="256" height="256" alt="" loading="lazy"><b>Juice</b></div>
+<div class="tile c-fruits"><img src="img/cards/fruits.webp" width="256" height="256" alt="" loading="lazy"><b>Fruits</b></div>
+<div class="tile c-park"><img src="img/cards/park.webp" width="256" height="256" alt="" loading="lazy"><b>Go for a walk</b></div>
+<div class="tile c-cookie"><img src="img/cards/cookie.webp" width="256" height="256" alt="" loading="lazy"><b>Cookie</b></div>
+<div class="tile c-school"><img src="img/cards/school.webp" width="256" height="256" alt="" loading="lazy"><b>School</b></div>
+<div class="tile c-diaper"><img src="img/cards/diaper.webp" width="256" height="256" alt="" loading="lazy"><b>Diaper</b></div>
+      </div>
+      <svg class="i finger" aria-hidden="true"><use href="#i-touch_app"/></svg>
+      <div class="bubble" aria-hidden="true"><svg class="i"><use href="#i-volume_up"/></svg>Juice!</div>
+    </div>
+  </div>
 
-            <!-- Language Selector -->
-            <div class="language-selector">
-                <button class="language-button" id="languageButton" aria-haspopup="menu" aria-expanded="false" aria-controls="languageDropdown">
-                    <img src="assets/flags/EN.png" alt="EN" class="flag-icon">
-                    <span>English</span>
-                    <svg width="12" height="12" viewBox="0 0 12 12" fill="currentColor">
-                        <path d="M6 9L1 4h10z"/>
-                    </svg>
-                </button>
-                <div class="language-dropdown" id="languageDropdown" role="menu" aria-labelledby="languageButton">
-                    <a href="/" class="language-option active" role="menuitem">
-                        <img src="assets/flags/EN.png" alt="" aria-hidden="true" class="flag-icon">
-                        <span>English</span>
-                    </a>
-                    <a href="/es/" class="language-option" role="menuitem" lang="es">
-                        <img src="assets/flags/ES.png" alt="" aria-hidden="true" class="flag-icon">
-                        <span>Español</span>
-                    </a>
-                    <a href="/pt/" class="language-option" role="menuitem" lang="pt">
-                        <img src="assets/flags/PT.png" alt="" aria-hidden="true" class="flag-icon">
-                        <span>Português</span>
-                    </a>
-                    <a href="/fr/" class="language-option" role="menuitem" lang="fr">
-                        <img src="assets/flags/FR.png" alt="" aria-hidden="true" class="flag-icon">
-                        <span>Français</span>
-                    </a>
-                    <a href="/de/" class="language-option" role="menuitem" lang="de">
-                        <img src="assets/flags/DE.png" alt="" aria-hidden="true" class="flag-icon">
-                        <span>Deutsch</span>
-                    </a>
-                </div>
-            </div>
-        </nav>
-    </header>
-
-    <!-- Main Content -->
-    <main id="main-content" role="main">
-        <!-- Hero Section -->
-        <section class="hero">
-            <div class="container">
-                <!-- Animated Logo (Left Column) -->
-                <div class="hero-logo" role="img" aria-label="NONE animated logo">
-                    <lottie-player
-                        src="assets/none_splash.json"
-                        background="transparent"
-                        speed="1"
-                        style="width: 400px; height: 400px;"
-                        count="1"
-                        autoplay
-                        aria-hidden="true">
-                    </lottie-player>
-                </div>
-
-                <!-- Hero Content (Right Column) -->
-                <div class="hero-content">
-                    <h1 class="hero-subtitle">Simple communication for<br>non-verbal autistic kids.</h1>
-                    <p class="hero-description">
-                        Customizable cards with images and audio.<br>
-                        <span class="highlight">Free and open source, forever.</span>
-                    </p>
-                    <div class="hero-cta">
-                        <div class="store-badges-row">
-                            <!-- Google Play - Waiting Approval -->
-                            <div class="store-badge-wrapper disabled">
-                                <a href="#" class="store-badge disabled" aria-disabled="true" onclick="return false;">
-                                    <img src="assets/google-play-badge-en.png" alt="Google Play - Waiting Approval" width="168" height="56" loading="eager" fetchpriority="high">
-                                </a>
-                                <span class="status-badge status-badge-green">Waiting Approval</span>
-                            </div>
-
-                            <!-- App Store - Coming Soon -->
-                            <div class="store-badge-wrapper disabled">
-                                <a href="#" class="store-badge disabled" aria-disabled="true" onclick="return false;">
-                                    <img src="assets/app-store-badge-en.svg" alt="App Store - Coming Soon" width="168" height="56" loading="eager" fetchpriority="high">
-                                </a>
-                                <span class="status-badge status-badge-yellow">Coming Soon</span>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-    </section>
-
-    <!-- Features -->
-    <section id="caracteristicas" class="features-section" aria-labelledby="features-heading">
-        <!-- Background Animation -->
-        <div class="features-bg-animation" role="img" aria-label="Decorative background animation">
-            <lottie-player
-                src="assets/arrows_up.json"
-                background="transparent"
-                speed="0.15"
-                style="width: 100%; height: 100%; object-fit: cover;"
-                loop
-                autoplay
-                renderer="svg"
-                preserveAspectRatio="xMidYMid slice"
-                aria-hidden="true">
-            </lottie-player>
+  <section id="how">
+    <div class="intro center">
+      <h2>How it works</h2>
+      <p class="muted">Three steps, and each button always sounds the same: predictable and easy to learn.</p>
+    </div>
+    <div class="steps">
+      <div class="step card">
+        <div class="art"><svg class="i" aria-hidden="true"><use href="#i-photo_camera"/></svg></div>
+        <div class="body">
+          <span class="num">1</span><h3>Take a photo</h3>
+          <p>Of their cup, their food or their favorite place. You can also pick one from the gallery.</p>
         </div>
-
-        <div class="container">
-            <h2 id="features-heading" class="features-title"><span class="highlight">Designed for communication</span></h2>
-            <div class="features-grid">
-                <div class="feature-card">
-                    <h3>Fully customizable</h3>
-                    <p>Add your own images and record audio with your voice. Create unique boards for every need.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Your data, your control</h3>
-                    <p>Works offline without internet. All data is saved on your device, with optional backup to Google Drive.</p>
-                </div>
-
-                <div class="feature-card">
-                    <h3>Free and open source</h3>
-                    <p>Open source under GPL v3 license. No ads, no subscriptions, no hidden costs.</p>
-                </div>
-            </div>
+      </div>
+      <div class="step card">
+        <div class="art"><div class="row-art"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="body">
+          <span class="num">2</span><h3>Record your voice</h3>
+          <p>Say the word the way you say it at home. The silence at the start and end is trimmed automatically.</p>
         </div>
-    </section>
-
-    <!-- Story / Why None -->
-    <section class="story-section" aria-labelledby="story-heading">
-        <div class="container">
-            <div class="story-content">
-                <div class="story-header">
-                    <span class="story-label">Why NONE exists</span>
-                    <h2 id="story-heading">For None, our son</h2>
-                </div>
-                <div class="story-text">
-                    <p>
-                        None is my son with severe autism, and he is nonverbal. When we needed a better way to communicate,
-                        we looked for apps but they weren't as simple and direct as we needed. So I built <strong>NONE</strong>.
-                    </p>
-                    <p>
-                        It doesn't have complicated features or subscriptions. Just the basics: buttons, images,
-                        sounds. We keep improving it week by week.
-
-                    </p>
-                    <p>
-                        If it helps other families, then this publication was worth it.
-                    </p>
-                </div>
-                <div class="story-signature">
-                    <p>— Guillermo Quinteros - Chilean 🇨🇱 Software Engineer - <a href="https://github.com/gmoqa" target="_blank" rel="noopener" style="color: var(--color-primary); text-decoration: underline; font-weight: 600; transition: var(--transition);">github.com/gmoqa<span class="sr-only"> (opens in new tab)</span></a></p>
-                </div>
-            </div>
+      </div>
+      <div class="step card">
+        <div class="art"><div class="mini-tile"><img src="img/cards/juice.webp" width="256" height="256" alt="" loading="lazy"></div></div>
+        <div class="body">
+          <span class="num">3</span><h3>Tap and listen</h3>
+          <p>Your child taps the button and hears your voice. That way they can ask for what they need.</p>
         </div>
-    </section>
+      </div>
+    </div>
+  </section>
 
-    </main>
-
-    <!-- Footer -->
-    <footer class="footer" role="contentinfo">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-brand">
-                    <div class="footer-logo">
-                        <img src="assets/none_white.png" alt="NONE - Communication application for non-verbal people" class="footer-logo-img" width="40" height="40" loading="lazy">
-                        <h3>NONE</h3>
-                    </div>
-                    <p>Simple communication for non-verbal people.</p>
-                    <p class="footer-opensource">Open Source • GPL v3</p>
-                    <p class="footer-legal"><a href="privacy.html">Privacy</a> • <a href="terms.html">Terms</a></p>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Project</h4>
-                    <ul>
-                        <li><a href="https://github.com/gmoqa/none" target="_blank" rel="noopener">GitHub<span class="sr-only"> (opens in new tab)</span></a></li>
-                        <li><a href="changelog.html">Changelog</a></li>
-                        <li><a href="https://github.com/gmoqa/none/issues" target="_blank" rel="noopener">Issues<span class="sr-only"> (opens in new tab)</span></a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Resources</h4>
-                    <ul>
-                        <li><a href="https://github.com/gmoqa/none#readme" target="_blank" rel="noopener">Documentation<span class="sr-only"> (opens in new tab)</span></a></li>
-                        <li><a href="https://github.com/gmoqa/none/blob/main/LICENSE" target="_blank" rel="noopener">License<span class="sr-only"> (opens in new tab)</span></a></li>
-                        <li><a href="https://github.com/gmoqa/none/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contributing<span class="sr-only"> (opens in new tab)</span></a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-links">
-                    <h4>Contact</h4>
-                    <ul>
-                        <li><a href="mailto:gu.quinteros@gmail.com">Email</a></li>
-                        <li><a href="https://github.com/gmoqa" target="_blank" rel="noopener">@gmoqa<span class="sr-only"> (opens in new tab)</span></a></li>
-                        <li><a href="donate.html" class="kofi-link">
-                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" style="display: inline-block; vertical-align: middle; margin-right: 4px;">
-                                <path d="M23.881 8.948c-.773-4.085-4.859-4.593-4.859-4.593H.723c-.604 0-.679.798-.679.798s-.082 7.324-.022 11.822c.164 2.424 2.586 2.672 2.586 2.672s8.267-.023 11.966-.049c2.438-.426 2.683-2.566 2.658-3.734 4.352.24 7.422-2.831 6.649-6.916zm-11.062 3.511c-1.246 1.453-4.011 3.976-4.011 3.976s-.121.119-.31.023c-.076-.057-.108-.09-.108-.09-.443-.441-3.368-3.049-4.034-3.954-.709-.965-1.041-2.7-.091-3.71.951-1.01 3.005-1.086 4.363.407 0 0 1.565-1.782 3.468-.963 1.904.82 1.832 3.011.723 4.311zm6.173.478c-.928.116-1.682.028-1.682.028V7.284h1.77s1.971.551 1.971 2.638c0 1.913-.985 2.667-2.059 3.015z" fill="#FF5E5B"/>
-                            </svg>
-                            Support noneapp.org
-                        </a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <div class="footer-bottom">
-                <p>© 2025 <a href="https://github.com/gmoqa" target="_blank" rel="noopener" style="color: #ffffff; text-decoration: none; font-weight: 600;">Guillermo Quinteros<span class="sr-only"> (opens in new tab)</span></a> • noneapp.org</p>
-                <p class="footer-love">
-                    With
-                    <svg class="heart-icon" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true" focusable="false">
-                        <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/>
-                    </svg>
-                    for all the Nones in the world
-                </p>
-            </div>
+  <section id="families">
+    <div class="intro center">
+      <h2>You stay in control</h2>
+      <p class="muted">Everything is set up inside the app, made for parents, caregivers and therapists.</p>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div><h3>Up to 12 buttons, made for your child</h3><p>It starts with six example buttons already recorded in your language. Change them, delete them or add your own whenever you want.</p></div>
+        <div class="media">
+          <div class="board">
+<div class="tile c-juice"><img src="img/cards/juice.webp" width="256" height="256" alt="" loading="lazy"><b>Juice</b></div>
+<div class="tile c-fruits"><img src="img/cards/fruits.webp" width="256" height="256" alt="" loading="lazy"><b>Fruits</b></div>
+<div class="tile c-park"><img src="img/cards/park.webp" width="256" height="256" alt="" loading="lazy"><b>Go for a walk</b></div>
+<div class="tile c-cookie"><img src="img/cards/cookie.webp" width="256" height="256" alt="" loading="lazy"><b>Cookie</b></div>
+<div class="tile c-school"><img src="img/cards/school.webp" width="256" height="256" alt="" loading="lazy"><b>School</b></div>
+<div class="tile c-diaper"><img src="img/cards/diaper.webp" width="256" height="256" alt="" loading="lazy"><b>Diaper</b></div>
+            <div class="tile add">+</div>
+            <div class="tile add">+</div>
+          </div>
         </div>
-    </footer>
+      </div>
+      <div class="row flip">
+        <div><h3>A board without distractions</h3><p>In use mode only the buttons are visible: no menus, no pop-ups. Settings open by tapping a corner three times, so nothing changes by accident.</p></div>
+        <div class="media">
+          <div class="calm-board" role="img" aria-label="The board in use mode, with a faint button in the bottom corner that opens the settings">
+            <div class="screen">
+<div class="tile c-juice"><img src="img/cards/juice.webp" width="256" height="256" alt="" loading="lazy"><b>Juice</b></div>
+<div class="tile c-fruits"><img src="img/cards/fruits.webp" width="256" height="256" alt="" loading="lazy"><b>Fruits</b></div>
+<div class="tile c-park"><img src="img/cards/park.webp" width="256" height="256" alt="" loading="lazy"><b>Go for a walk</b></div>
+<div class="tile c-cookie"><img src="img/cards/cookie.webp" width="256" height="256" alt="" loading="lazy"><b>Cookie</b></div>
+<div class="tile c-school"><img src="img/cards/school.webp" width="256" height="256" alt="" loading="lazy"><b>School</b></div>
+<div class="tile c-diaper"><img src="img/cards/diaper.webp" width="256" height="256" alt="" loading="lazy"><b>Diaper</b></div>
+            </div>
+            <div class="corner"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div><h3>Your board in one file</h3><p>Export every button, photo and recording to a single .zip file and keep it wherever you like. To move to another tablet, just import it.</p></div>
+        <div class="media">
+          <div class="backup card" role="img" aria-label="A .zip file with Export and Import buttons">
+            <svg class="i" aria-hidden="true"><use href="#i-folder_zip"/></svg>
+            <div class="pills"><span>Export</span><span>Import</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
 
-    <!-- Lazy Lottie Loader - Loads lottie-player.js only when needed -->
-    <script src="lazy-lottie.js" defer></script>
-    <script src="script.js" defer></script>
+  <section id="story">
+    <div class="story card">
+      <p class="kicker">Why None exists</p>
+      <h2>For None, our son</h2>
+      <p>None is my son. He has severe autism and he is non-verbal. When we needed a better way to communicate, we looked for apps, but none of them were as simple and direct as we needed. So I built None.</p>
+      <p>It has no complicated features and no subscriptions. Just the basics: buttons, pictures, sounds. We keep improving it week by week.</p>
+      <p>If it helps other families, then sharing it was worth it.</p>
+      <p class="sign"><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg><span>Guillermo Quinteros, None’s dad · <a href="https://github.com/gmoqa">@gmoqa</a></span></p>
+    </div>
+  </section>
 
-    <!-- Service Worker Registration for Performance Caching -->
-    <script>
-        if ('serviceWorker' in navigator) {
-            window.addEventListener('load', () => {
-                navigator.serviceWorker.register('/service-worker.js')
-                    .then((registration) => {
-                        console.log('✅ Service Worker registered successfully:', registration.scope);
+  <section>
+    <div class="strip">
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><b>Your voice, not a robot</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-touch_app"/></svg><b>One tap, one word</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-block"/></svg><b>No ads, no purchases</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-language"/></svg><b>9 languages</b></div>
+    </div>
+  </section>
 
-                        // Check for updates periodically
-                        registration.addEventListener('updatefound', () => {
-                            const newWorker = registration.installing;
-                            newWorker.addEventListener('statechange', () => {
-                                if (newWorker.state === 'installed' && navigator.serviceWorker.controller) {
-                                    console.log('🔄 New Service Worker available - Update will apply on next page load');
-                                }
-                            });
-                        });
-                    })
-                    .catch((error) => {
-                        console.log('❌ Service Worker registration failed:', error);
-                    });
-            });
-        }
-    </script>
+  <section>
+    <div class="privacy">
+      <h2>Everything stays on your tablet</h2>
+      <p>None doesn’t even have internet access. Photos and recordings are kept only on the device. No accounts, no ads, no tracking.</p>
+    </div>
+  </section>
 
-    <!-- Google Analytics - Deferred loading for performance -->
-    <script>
-        // Load Google Analytics after page is interactive
-        function loadGoogleAnalytics() {
-            // Create gtag script
-            const gtagScript = document.createElement('script');
-            gtagScript.async = true;
-            gtagScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-7J23C6BLNQ';
-            document.head.appendChild(gtagScript);
+  <section id="get">
+    <div class="get card">
+      <h2>Get None for free</h2>
+      <ol>
+        <li>Download the APK on your Android tablet or phone.</li>
+        <li>Open it and, if your device asks, allow installing apps from that source.</li>
+        <li>Choose your language and tap a button. That’s it!</li>
+      </ol>
+      <a class="btn" href="https://github.com/gmoqa/none/releases/latest">Download APK</a>
+      <p class="dev muted">Coming soon to Google Play. Know how to code? <a href="https://github.com/gmoqa/none">Build it from the source code</a>.</p>
+    </div>
+  </section>
+</main>
 
-            // Initialize dataLayer
-            window.dataLayer = window.dataLayer || [];
-            function gtag(){dataLayer.push(arguments);}
-            gtag('js', new Date());
-            gtag('config', 'G-7J23C6BLNQ', {
-                'anonymize_ip': true
-            });
-            gtag('set', {'language': 'en'});
-        }
-
-        // Use requestIdleCallback if available, otherwise setTimeout
-        if ('requestIdleCallback' in window) {
-            requestIdleCallback(loadGoogleAnalytics, { timeout: 2000 });
-        } else {
-            setTimeout(loadGoogleAnalytics, 2000);
-        }
-    </script>
+<footer>
+  <div class="made"><img src="img/logo.webp" width="32" height="32" alt="" loading="lazy"><span><b>None</b> v0.1 · Made by <a href="https://github.com/gmoqa">@gmoqa</a> for Salvador and other autistic families</span></div>
+  <nav class="links">
+    <a href="privacy/">Privacy</a>
+    <a href="https://github.com/gmoqa/none"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+  </nav>
+</footer>
+</div>
+<script>
+  // El menú de idioma son enlaces; esto solo lo abre y cierra, y recuerda la elección.
+  const btn = document.querySelector(".lang-btn"), menu = document.getElementById("lang-menu");
+  const openMenu = open => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => openMenu(menu.hidden));
+  document.addEventListener("click", e => { if (!e.target.closest(".lang")) openMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.hreflang); } catch {}
+  }));
+  // Pasos: se ocultan solo si hay animaciones; sin JS o con movimiento reducido se ven siempre.
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    const steps = [...document.querySelectorAll(".step")], t0 = performance.now();
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const base = performance.now() - t0 < 500 ? .8 : 0;
+      e.target.style.animationDelay = base + steps.indexOf(e.target) * .18 + "s";
+      e.target.classList.replace("wait", "in");
+    }), { threshold: .2 });
+    steps.forEach(el => { el.classList.add("wait"); io.observe(el); });
+  }
+  // Primera visita a la portada en inglés: si el navegador está en otro idioma disponible, ir a esa página.
+  if ("en" === "en") {
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch {}
+    const pick = saved || (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => ["es", "pt", "fr"].includes(l));
+    if (pick && pick !== "en" && ["es", "pt", "fr"].includes(pick)) location.replace(pick + "/" + location.hash);
+  }
+</script>
 </body>
 </html>

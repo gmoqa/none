@@ -1,0 +1,435 @@
+<!doctype html>
+<html lang="{{lang}}">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{t:title}}</title>
+<meta name="description" content="{{t:desc}}">
+<link rel="canonical" href="{{url}}">
+{{alternates}}
+<meta name="theme-color" content="#FFF4E0">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="None">
+<meta property="og:title" content="{{t:title}}">
+<meta property="og:description" content="{{t:desc}}">
+<meta property="og:url" content="{{url}}">
+<meta property="og:image" content="{{og_image}}">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="{{t:alt.hero}}">
+<meta property="og:locale" content="{{t:og.locale}}">
+{{og_alternates}}
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="{{t:title}}">
+<meta name="twitter:description" content="{{t:desc}}">
+<meta name="twitter:image" content="{{og_image}}">
+<link rel="icon" href="{{root}}favicon.png">
+<link rel="apple-touch-icon" href="{{root}}img/icon.png">
+<link rel="preload" href="{{root}}fonts/nunito-latin.woff2" as="font" type="font/woff2" crossorigin>
+<script type="application/ld+json">{{jsonld}}</script>
+<style>
+  @font-face { font-family: "Nunito"; src: url("{{root}}fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; font-display: swap; }
+  /* Misma piel que Shusher; None usa el verde de su app como acento. */
+  :root {
+    --bg: #FFF4E0; --card: #FFFFFF; --ink: #33303F; --muted: #6E6A7C;
+    --calm: #3B7A0A; /* botones y enlaces: contraste AA con texto blanco y sobre el crema */
+    --leaf: #72C604; /* el verde de la app: íconos y detalles decorativos */
+    --track: #F6EAD3; --night: #0F2438;
+    --quiet: #D3ECFA; --sprout: #E3F5CF; --pink: #FFD6E0; --yellow: #FFE9A8; --lilac: #E8E4F0;
+  }
+  * { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body { margin: 0; background: var(--bg); color: var(--ink); font: 18px/1.6 "Nunito", system-ui, sans-serif; }
+  .wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+  a { color: var(--calm); }
+  h1, h2, h3 { line-height: 1.12; margin: 0 0 .45em; font-weight: 900; }
+  h2 { font-size: clamp(1.8rem, 3.8vw, 2.6rem); }
+  h3 { font-size: 1.35rem; }
+  p { margin: 0 0 1em; }
+  .muted { color: var(--muted); }
+  .i { width: 1em; height: 1em; fill: currentColor; vertical-align: middle; flex: none; }
+  .center { text-align: center; }
+  .card { background: var(--card); border: 3px solid var(--ink); border-radius: 28px; }
+
+  /* --- encabezado --- */
+  header.top { display: flex; align-items: center; gap: 12px; padding: 20px 0; position: relative; z-index: 20; }
+  header.top > a { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+  header.top .logo { width: 44px; height: 44px; border-radius: 12px; }
+  header.top strong { font-size: 1.35rem; font-weight: 900; }
+  header.top nav { margin-left: auto; display: flex; align-items: center; gap: 22px; }
+  header.top nav > a { color: var(--ink); text-decoration: none; font-weight: 800; font-size: .95rem; }
+  /* Idioma: enlaces a la página de cada idioma (funciona sin JavaScript; el JS solo abre y cierra). */
+  .lang { position: relative; }
+  .lang-btn { display: inline-flex; align-items: center; gap: 6px; padding: 5px 6px 5px 10px; cursor: pointer;
+    font: inherit; font-weight: 800; font-size: .9rem; color: var(--ink); background: var(--card); border: 3px solid var(--ink); border-radius: 999px; }
+  .lang-btn .i { font-size: 22px; }
+  .flag { width: 24px; height: 18px; border-radius: 4px; box-shadow: 0 0 0 1px rgba(0,0,0,.15); flex: none; }
+  .lang-menu { position: absolute; right: 0; top: calc(100% + 8px); z-index: 10; min-width: 190px; margin: 0; padding: 6px;
+    list-style: none; background: var(--card); border: 3px solid var(--ink); border-radius: 18px; box-shadow: 0 18px 36px -18px rgba(15,36,56,.5); }
+  .lang-menu a { display: flex; align-items: center; gap: 12px; padding: 10px 12px; border-radius: 12px;
+    color: var(--ink); font-weight: 800; text-decoration: none; }
+  .lang-menu a:hover { background: var(--track); }
+  .lang-menu a[aria-current="page"] { background: var(--sprout); }
+
+  /* --- portada --- */
+  .hero { display: grid; grid-template-columns: 1fr 1fr; gap: 48px; align-items: center; padding: 40px 0 0; }
+  #how { padding-top: 32px; }
+  .hero h1 { font-size: clamp(2.3rem, 4.8vw, 3.5rem); }
+  .hero .lead { font-size: 1.3rem; color: var(--muted); }
+  .buttons { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0 18px; }
+  .btn {
+    display: inline-block; padding: 14px 26px; border-radius: 999px; font-weight: 900; font-size: 1.05rem;
+    text-decoration: none; color: #fff; background: var(--calm); border: 3px solid var(--ink);
+  }
+  .btn.ghost { background: var(--card); color: var(--ink); }
+  .facts { display: flex; flex-wrap: wrap; gap: 8px 18px; color: var(--muted); font-weight: 700; font-size: .95rem; }
+  .facts span { display: inline-flex; align-items: center; gap: 4px; }
+  .facts .i { color: var(--leaf); font-size: 22px; }
+
+  /* Tablet dibujada: el tablero de None con sus seis botones de ejemplo; se toca el jugo y la tablet lo dice. */
+  .tablet { position: relative; padding: 14px; background: var(--ink); border-radius: 36px; box-shadow: 0 34px 60px -30px rgba(15,36,56,.55); }
+  .screen { position: relative; aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #FBFAF6;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4%; padding: 5%; }
+  .tile { position: relative; min-width: 0; min-height: 0; border-radius: 18px; border: 3px solid var(--ink); overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; padding: 10% 8% 4%; }
+  .tile img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+  .tile b { padding-top: 4px; font-weight: 900; font-size: clamp(.7rem, 1.3vw, 1rem); line-height: 1.2; text-align: center; }
+  /* Tonos suaves de los colores que usa la app para cada botón. */
+  .c-juice { background: var(--quiet); } .c-fruits { background: var(--sprout); } .c-park { background: #E9F1DC; }
+  .c-cookie { background: #FCE3D6; } .c-school { background: #DCE8F4; } .c-diaper { background: var(--lilac); }
+  .screen .c-juice { z-index: 1; }
+  /* El dedo y la burbuja con la palabra, sobre el botón de jugo. */
+  .finger { position: absolute; left: 21%; top: 31%; z-index: 2; font-size: clamp(36px, 6vw, 64px); color: var(--ink);
+    filter: drop-shadow(0 0 0 #fff) drop-shadow(2px 2px 0 #fff) drop-shadow(-2px -2px 0 #fff); }
+  .bubble {
+    position: absolute; left: 30%; top: 6%; z-index: 3; display: inline-flex; align-items: center; gap: 8px; padding: 6px 18px 6px 12px;
+    background: #fff; border: 3px solid var(--ink); border-radius: 999px; font-weight: 900; font-size: clamp(1.1rem, 2.2vw, 1.6rem); color: var(--ink);
+  }
+  .bubble .i { color: var(--calm); font-size: 1.2em; }
+
+  /* Entrada de la portada: los textos suben uno tras otro, luego el dedo toca el jugo y aparece la palabra.
+     Sin movimiento si el sistema lo pide: se ve directo el estado final. */
+  @media (prefers-reduced-motion: no-preference) {
+    header.top, .hero > div:first-child > *, .tablet, #how .intro { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+    .hero > div:first-child > :nth-child(1) { animation-delay: .1s; }
+    .hero > div:first-child > :nth-child(2) { animation-delay: .25s; }
+    .hero > div:first-child > :nth-child(3) { animation-delay: .4s; }
+    .hero > div:first-child > :nth-child(4) { animation-delay: .55s; }
+    .tablet { animation-delay: .35s; }
+    #how .intro { animation-delay: .7s; }
+    .finger { animation: reach .9s 1.2s cubic-bezier(.3, .9, .4, 1) both; }
+    .screen .c-juice { animation: press .35s 2s ease-in-out both; }
+    .bubble { animation: say .5s 2.2s cubic-bezier(.3, 1.6, .5, 1) both; }
+  }
+  .step.wait { opacity: 0; }
+  .step.in { animation: rise .7s cubic-bezier(.2, .8, .3, 1) both; }
+  @keyframes rise { from { opacity: 0; transform: translateY(18px); } }
+  @keyframes reach { from { opacity: 0; transform: translate(60%, 70%); } }
+  @keyframes press { 50% { transform: scale(.92); } }
+  @keyframes say { from { opacity: 0; transform: scale(.4) rotate(-8deg); } }
+
+  section { padding: 64px 0; }
+  .intro { max-width: 640px; margin: 0 auto 40px; }
+
+  /* --- cómo funciona --- */
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+  .step { padding: 28px; }
+  .step .art { height: 120px; display: grid; place-items: center; margin-bottom: 18px; border-radius: 20px; background: var(--sprout); overflow: hidden; }
+  .step:nth-child(2) .art { background: var(--yellow); }
+  .step:nth-child(3) .art { background: var(--pink); }
+  .step .art .i { font-size: 72px; color: var(--calm); }
+  .step .num { display: inline-grid; place-items: center; width: 34px; height: 34px; margin-right: 8px; border-radius: 50%;
+    background: var(--calm); color: #fff; font-weight: 900; font-size: 1rem; border: 3px solid var(--ink); vertical-align: middle; }
+  .step h3 { display: inline; vertical-align: middle; }
+  .step p { color: var(--muted); margin: 12px 0 0; }
+  /* Ondas de voz junto al micrófono. */
+  .wave { display: flex; align-items: center; gap: 6px; height: 56px; margin-left: 8px; }
+  .wave i { width: 8px; border-radius: 99px; background: var(--ink); }
+  .wave i:nth-child(1) { height: 30%; } .wave i:nth-child(2) { height: 70%; } .wave i:nth-child(3) { height: 100%; }
+  .wave i:nth-child(4) { height: 55%; } .wave i:nth-child(5) { height: 25%; }
+  .art .row-art { display: flex; align-items: center; }
+  .mini-tile { width: 92px; height: 92px; border-radius: 18px; border: 3px solid var(--ink); background: var(--quiet); display: grid; place-items: center; }
+  .mini-tile img { width: 64px; height: 64px; }
+
+  /* --- para familias --- */
+  .rows { display: grid; gap: 64px; }
+  .row { display: grid; grid-template-columns: 1fr 1.1fr; gap: 48px; align-items: center; }
+  .row.flip .media { order: -1; }
+  .row h3 { font-size: 1.6rem; }
+  .row p { color: var(--muted); font-size: 1.15rem; }
+  .board { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; }
+  .board .tile { aspect-ratio: 1; }
+  .board .tile.add { justify-content: center; background: var(--card); font-weight: 900; font-size: 2rem; color: var(--muted); border-style: dashed; }
+  /* Tablet en modo uso con el botón casi invisible en la esquina para abrir los ajustes. */
+  .calm-board { position: relative; padding: 12px; background: var(--ink); border-radius: 30px; overflow: hidden; }
+  .calm-board .screen { aspect-ratio: 16 / 10; }
+  .calm-board .tile b { font-size: .85rem; }
+  .corner { position: absolute; right: 6%; bottom: 9%; width: 9%; aspect-ratio: 1; border-radius: 50%; background: rgba(51,48,63,.2); z-index: 2; }
+  .corner::before, .corner::after { content: ""; position: absolute; inset: -40%; border: 3px solid var(--calm); border-radius: 50%; }
+  .corner::after { inset: -70%; opacity: .5; }
+  .backup { padding: 32px; display: grid; justify-items: center; gap: 18px; }
+  .backup .i { font-size: 88px; color: var(--calm); }
+  .backup .pills { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .backup .pills span { padding: 10px 22px; border: 3px solid var(--ink); border-radius: 999px; font-weight: 900; }
+  .backup .pills span:first-child { background: var(--sprout); }
+
+  /* --- historia --- */
+  .story { max-width: 760px; margin: 0 auto; padding: 48px; }
+  .story .kicker { color: var(--calm); font-weight: 900; text-transform: uppercase; letter-spacing: .06em; font-size: .9rem; }
+  .story p { font-size: 1.15rem; }
+  .story .sign { display: flex; align-items: center; gap: 10px; margin: 24px 0 0; color: var(--muted); font-weight: 800; }
+  .story .sign .i { color: #E8684A; font-size: 26px; }
+
+  .strip { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+  .strip div { padding: 20px; text-align: center; font-weight: 800; }
+  .strip .i { display: block; font-size: 40px; margin: 0 auto 8px; color: var(--calm); }
+
+  .privacy { background: var(--night); color: #F1EDE4; border-radius: 32px; padding: 48px; border: 3px solid var(--ink); text-align: center; }
+  .privacy p { color: #B9C2CC; max-width: 40em; margin: 0 auto; font-size: 1.1rem; }
+
+  /* --- descargar --- */
+  .get { padding: 48px; text-align: center; }
+  .get ol { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; list-style: none; padding: 0; margin: 28px 0 32px; counter-reset: s; text-align: left; }
+  .get li { counter-increment: s; padding: 20px; border-radius: 20px; background: var(--bg); color: var(--muted); }
+  .get li::before { content: counter(s); display: grid; place-items: center; width: 34px; height: 34px; margin-bottom: 10px;
+    border-radius: 50%; background: var(--calm); color: #fff; font-weight: 900; border: 3px solid var(--ink); }
+  .get .dev { margin: 18px 0 0; font-size: .95rem; }
+
+  footer { padding: 32px 0 48px; color: var(--muted); font-size: .95rem; display: flex; align-items: center; gap: 12px 24px; flex-wrap: wrap; }
+  footer img { width: 32px; height: 32px; border-radius: 8px; }
+  footer .made { display: flex; align-items: center; gap: 12px; margin-right: auto; }
+  footer .links { display: flex; gap: 20px; }
+  footer .links a { display: inline-flex; align-items: center; gap: 6px; color: var(--muted); font-weight: 800; text-decoration: none; }
+  footer .links a:hover { color: var(--ink); }
+  footer .links .i { font-size: 20px; }
+
+  @media (max-width: 860px) {
+    .hero, .row, .steps, .get ol { grid-template-columns: 1fr; }
+    .row.flip .media { order: 0; }
+    .strip { grid-template-columns: 1fr 1fr; }
+    .hero { padding: 8px 0 8px; gap: 28px; }
+    header.top nav > a { display: none; }
+    footer { justify-content: center; text-align: center; }
+    footer .made { margin: 0; }
+    .buttons .btn, .get .btn { display: block; flex: 1 1 100%; text-align: center; }
+    .privacy, .get, .story { padding: 28px 20px; }
+    section { padding: 36px 0; }
+    .intro { margin-bottom: 24px; }
+    .rows { gap: 40px; }
+    .row { gap: 18px; }
+    .row h3 { font-size: 1.4rem; }
+    .screen { border-radius: 18px; }
+    .tile { border-radius: 12px; border-width: 2px; }
+    .step { display: grid; grid-template-columns: 84px 1fr; column-gap: 16px; align-items: center; padding: 18px; }
+    .step .art { height: 84px; margin: 0; }
+    .step .art .i { font-size: 44px; }
+    .wave { display: none; }
+    .mini-tile { width: 60px; height: 60px; border-radius: 12px; }
+    .mini-tile img { width: 40px; height: 40px; }
+    .step p { margin: 4px 0 0; font-size: .98rem; }
+    .step h3 { font-size: 1.2rem; }
+    .step .num { width: 28px; height: 28px; font-size: .9rem; }
+    .get ol { gap: 10px; margin: 20px 0 24px; }
+    .get li { display: flex; gap: 14px; align-items: center; padding: 14px 16px; }
+    .get li::before { flex: none; margin: 0; }
+    .strip div { padding: 16px 10px; }
+    .board { gap: 8px; }
+    .board .tile b { font-size: .75rem; }
+  }
+</style>
+</head>
+<body>
+{{icons}}
+<div class="wrap">
+<header class="top">
+  <a href="{{root}}{{path}}"><img class="logo" src="{{root}}img/logo.webp" width="44" height="44" alt=""><strong>None</strong></a>
+  <nav>
+    <a href="#how">{{t:nav.how}}</a>
+    <a href="#families">{{t:nav.families}}</a>
+    <a href="#get">{{t:nav.get}}</a>
+    <div class="lang">
+      <button type="button" class="lang-btn" aria-haspopup="true" aria-expanded="false" aria-controls="lang-menu" aria-label="Language">
+        <img class="flag" src="{{root}}img/flags/{{flag}}.webp" width="24" height="18" alt=""><span>{{code}}</span>
+        <svg class="i" aria-hidden="true"><use href="#i-expand_more"/></svg>
+      </button>
+      <ul class="lang-menu" id="lang-menu" hidden>
+{{lang_menu}}
+      </ul>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <div class="hero">
+    <div>
+      <h1>{{t:hero.h1}}</h1>
+      <p class="lead">{{t:hero.lead}}</p>
+      <div class="buttons">
+        <a class="btn" href="#get">{{t:hero.get}}</a>
+        <a class="btn ghost" href="#how">{{t:hero.how}}</a>
+      </div>
+      <div class="facts">
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{t:fact.free}}</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{t:fact.offline}}</span>
+        <span><svg class="i" aria-hidden="true"><use href="#i-check"/></svg>{{t:fact.android}}</span>
+      </div>
+    </div>
+    <div class="tablet" role="img" aria-label="{{t:alt.hero}}">
+      <div class="screen">
+{{screen_tiles}}
+      </div>
+      <svg class="i finger" aria-hidden="true"><use href="#i-touch_app"/></svg>
+      <div class="bubble" aria-hidden="true"><svg class="i"><use href="#i-volume_up"/></svg>{{t:bubble}}</div>
+    </div>
+  </div>
+
+  <section id="how">
+    <div class="intro center">
+      <h2>{{t:how.h2}}</h2>
+      <p class="muted">{{t:how.sub}}</p>
+    </div>
+    <div class="steps">
+      <div class="step card">
+        <div class="art"><svg class="i" aria-hidden="true"><use href="#i-photo_camera"/></svg></div>
+        <div class="body">
+          <span class="num">1</span><h3>{{t:how.1.h}}</h3>
+          <p>{{t:how.1.p}}</p>
+        </div>
+      </div>
+      <div class="step card">
+        <div class="art"><div class="row-art"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><div class="wave" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div></div></div>
+        <div class="body">
+          <span class="num">2</span><h3>{{t:how.2.h}}</h3>
+          <p>{{t:how.2.p}}</p>
+        </div>
+      </div>
+      <div class="step card">
+        <div class="art"><div class="mini-tile"><img src="{{root}}img/cards/juice.webp" width="256" height="256" alt="" loading="lazy"></div></div>
+        <div class="body">
+          <span class="num">3</span><h3>{{t:how.3.h}}</h3>
+          <p>{{t:how.3.p}}</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="families">
+    <div class="intro center">
+      <h2>{{t:fam.h2}}</h2>
+      <p class="muted">{{t:fam.sub}}</p>
+    </div>
+    <div class="rows">
+      <div class="row">
+        <div><h3>{{t:fam.1.h}}</h3><p>{{t:fam.1.p}}</p></div>
+        <div class="media">
+          <div class="board">
+{{edit_tiles}}
+            <div class="tile add">{{t:fam.1.add}}</div>
+            <div class="tile add">{{t:fam.1.add}}</div>
+          </div>
+        </div>
+      </div>
+      <div class="row flip">
+        <div><h3>{{t:fam.2.h}}</h3><p>{{t:fam.2.p}}</p></div>
+        <div class="media">
+          <div class="calm-board" role="img" aria-label="{{t:alt.calm}}">
+            <div class="screen">
+{{screen_tiles}}
+            </div>
+            <div class="corner"></div>
+          </div>
+        </div>
+      </div>
+      <div class="row">
+        <div><h3>{{t:fam.3.h}}</h3><p>{{t:fam.3.p}}</p></div>
+        <div class="media">
+          <div class="backup card" role="img" aria-label="{{t:alt.backup}}">
+            <svg class="i" aria-hidden="true"><use href="#i-folder_zip"/></svg>
+            <div class="pills"><span>{{t:fam.3.export}}</span><span>{{t:fam.3.import}}</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="story card">
+      <p class="kicker">{{t:story.kicker}}</p>
+      <h2>{{t:story.h2}}</h2>
+      <p>{{t:story.p1}}</p>
+      <p>{{t:story.p2}}</p>
+      <p>{{t:story.p3}}</p>
+      <p class="sign"><svg class="i" aria-hidden="true"><use href="#i-favorite"/></svg><span>{{h:story.sign}}</span></p>
+    </div>
+  </section>
+
+  <section>
+    <div class="strip">
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-mic"/></svg><b>{{t:s.1}}</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-touch_app"/></svg><b>{{t:s.2}}</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-block"/></svg><b>{{t:s.3}}</b></div>
+      <div class="card"><svg class="i" aria-hidden="true"><use href="#i-language"/></svg><b>{{t:s.4}}</b></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="privacy">
+      <h2>{{t:priv.h2}}</h2>
+      <p>{{t:priv.p}}</p>
+    </div>
+  </section>
+
+  <section id="get">
+    <div class="get card">
+      <h2>{{t:get.h2}}</h2>
+      <ol>
+        <li>{{t:get.1}}</li>
+        <li>{{t:get.2}}</li>
+        <li>{{t:get.3}}</li>
+      </ol>
+      <a class="btn" href="https://github.com/gmoqa/none/releases/latest">{{t:get.btn}}</a>
+      <p class="dev muted">{{t:get.play}} {{h:get.dev}}</p>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="made"><img src="{{root}}img/logo.webp" width="32" height="32" alt="" loading="lazy"><span><b>None</b> v{{version}} · {{h:foot}}</span></div>
+  <nav class="links">
+    <a href="{{root}}{{path}}privacy/">{{t:privacy}}</a>
+    <a href="https://github.com/gmoqa/none"><svg class="i" aria-hidden="true"><use href="#i-code"/></svg>GitHub</a>
+  </nav>
+</footer>
+</div>
+<script>
+  // El menú de idioma son enlaces; esto solo lo abre y cierra, y recuerda la elección.
+  const btn = document.querySelector(".lang-btn"), menu = document.getElementById("lang-menu");
+  const openMenu = open => { menu.hidden = !open; btn.setAttribute("aria-expanded", open); };
+  btn.addEventListener("click", () => openMenu(menu.hidden));
+  document.addEventListener("click", e => { if (!e.target.closest(".lang")) openMenu(false); });
+  document.addEventListener("keydown", e => { if (e.key === "Escape") openMenu(false); });
+  menu.querySelectorAll("a").forEach(a => a.addEventListener("click", () => {
+    try { localStorage.setItem("lang", a.hreflang); } catch {}
+  }));
+  // Pasos: se ocultan solo si hay animaciones; sin JS o con movimiento reducido se ven siempre.
+  if (matchMedia("(prefers-reduced-motion: no-preference)").matches && "IntersectionObserver" in window) {
+    const steps = [...document.querySelectorAll(".step")], t0 = performance.now();
+    const io = new IntersectionObserver(entries => entries.forEach(e => {
+      if (!e.isIntersecting) return;
+      io.unobserve(e.target);
+      const base = performance.now() - t0 < 500 ? .8 : 0;
+      e.target.style.animationDelay = base + steps.indexOf(e.target) * .18 + "s";
+      e.target.classList.replace("wait", "in");
+    }), { threshold: .2 });
+    steps.forEach(el => { el.classList.add("wait"); io.observe(el); });
+  }
+  // Primera visita a la portada en inglés: si el navegador está en otro idioma disponible, ir a esa página.
+  if ("{{lang}}" === "en") {
+    let saved = null;
+    try { saved = localStorage.getItem("lang"); } catch {}
+    const pick = saved || (navigator.languages || [navigator.language]).map(l => l.slice(0, 2)).find(l => {{others}}.includes(l));
+    if (pick && pick !== "en" && {{others}}.includes(pick)) location.replace(pick + "/" + location.hash);
+  }
+</script>
+</body>
+</html>

@@ -1,0 +1,34 @@
+<!doctype html>
+<!-- Imagen para compartir (1200x630). tools/build_site.py --og reemplaza {{h1}}, {{bubble}}, {{tiles}} y {{docs}}. -->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  @font-face { font-family: "Nunito"; src: url("{{docs}}fonts/nunito-latin.woff2") format("woff2"); font-weight: 200 1000; }
+  html, body { margin: 0; width: 1200px; height: 630px; overflow: hidden; }
+  body { display: grid; grid-template-columns: 1fr 500px; gap: 40px; align-items: center; padding: 0 56px; box-sizing: border-box;
+    background: #FFF4E0; color: #33303F; font-family: "Nunito", sans-serif; }
+  .brand { display: flex; align-items: center; gap: 16px; font-size: 40px; font-weight: 900; margin-bottom: 28px; }
+  .brand img { width: 72px; height: 72px; border-radius: 18px; }
+  h1 { margin: 0; font-size: 64px; line-height: 1.08; font-weight: 900; }
+  .tablet { position: relative; padding: 14px; background: #33303F; border-radius: 36px; }
+  .screen { aspect-ratio: 4 / 3; border-radius: 24px; overflow: hidden; background: #FBFAF6; box-sizing: border-box;
+    display: grid; grid-template-columns: repeat(3, 1fr); grid-template-rows: repeat(2, 1fr); gap: 4%; padding: 5%; }
+  .tile { min-width: 0; min-height: 0; border-radius: 16px; border: 3px solid #33303F; overflow: hidden;
+    display: flex; flex-direction: column; align-items: center; padding: 10% 8% 4%; box-sizing: border-box; }
+  .tile img { flex: 1 1 0; min-height: 0; width: 100%; object-fit: contain; }
+  .tile b { padding-top: 4px; font-weight: 900; font-size: 15px; text-align: center; }
+  .c-juice { background: #D3ECFA; } .c-fruits { background: #E3F5CF; } .c-park { background: #E9F1DC; }
+  .c-cookie { background: #FCE3D6; } .c-school { background: #DCE8F4; } .c-diaper { background: #E8E4F0; }
+  .bubble { position: absolute; left: 30%; top: 6%; padding: 6px 22px; background: #fff; border: 3px solid #33303F;
+    border-radius: 999px; font-weight: 900; font-size: 30px; }
+</style>
+</head>
+<body>
+  <div>
+    <div class="brand"><img src="{{docs}}img/icon.png" alt="">None</div>
+    <h1>{{h1}}</h1>
+  </div>
+  <div class="tablet"><div class="screen">{{tiles}}</div><div class="bubble">{{bubble}}</div></div>
+</body>
+</html>

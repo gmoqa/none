@@ -1,0 +1,178 @@
+{
+  "en": {
+    "title": "Privacy policy · None",
+    "h1": "Privacy policy",
+    "updated": "Last updated: October 8, 2026",
+    "back": "Back to None",
+    "sections": [
+      [
+        "In short",
+        "None does not collect, store or share any personal data. The app does not even have internet access, so it cannot send anything anywhere."
+      ],
+      [
+        "Photos",
+        "When you set up a button, you can take a photo with your device’s camera app or pick one with Android’s photo picker. None only receives the photo you choose, makes a smaller copy for the button and keeps it inside the app. It cannot see the rest of your gallery."
+      ],
+      [
+        "Microphone",
+        "The microphone is used only while you record a button’s sound in the configuration screen. The recording is saved inside the app as that button’s audio. None never listens in the background."
+      ],
+      [
+        "What stays on your device",
+        "Buttons, photos, recordings and settings (such as the language) are stored in the app’s private storage. They are not included in Android backups and are deleted when you uninstall the app."
+      ],
+      [
+        "Backup file",
+        "If you use Settings › Backup › Export, None writes a .zip file with your buttons, photos and recordings to the place you choose. From then on that file is yours: None does not upload it anywhere. Import only reads the file you select."
+      ],
+      [
+        "Permissions",
+        "Microphone: to record button sounds; Android asks for it the first time you record. None does not request internet, camera, storage, location, contacts or any other permission."
+      ],
+      [
+        "Children",
+        "None is designed to be set up by parents, caregivers or therapists, and used by the child to communicate. Because the app collects no data at all, no information is collected from children or from anyone else."
+      ],
+      [
+        "Links",
+        "This website and the app link to the project page on GitHub. Those links open in your browser, where GitHub’s own privacy policy applies."
+      ],
+      [
+        "Changes and contact",
+        "If this policy changes, the new version will be published on this page with a new date. Questions can be sent through the project’s issue tracker: <a href=\"https://github.com/gmoqa/none/issues\">github.com/gmoqa/none/issues</a>."
+      ]
+    ]
+  },
+  "es": {
+    "title": "Política de privacidad · None",
+    "h1": "Política de privacidad",
+    "updated": "Última actualización: 8 de octubre de 2026",
+    "back": "Volver a None",
+    "sections": [
+      [
+        "En resumen",
+        "None no recopila, guarda ni comparte datos personales. La app ni siquiera tiene acceso a internet, así que no puede enviar nada a ningún lado."
+      ],
+      [
+        "Fotos",
+        "Al configurar un botón puedes sacar una foto con la app de cámara del equipo o elegir una con el selector de fotos de Android. None solo recibe la foto que eliges, guarda una copia más chica para el botón y la mantiene dentro de la app. No puede ver el resto de tu galería."
+      ],
+      [
+        "Micrófono",
+        "El micrófono se usa solo mientras grabas el sonido de un botón en la pantalla de configuración. La grabación se guarda dentro de la app como el audio de ese botón. None nunca escucha en segundo plano."
+      ],
+      [
+        "Lo que queda en tu equipo",
+        "Los botones, fotos, grabaciones y ajustes (como el idioma) se guardan en el almacenamiento privado de la app. No se incluyen en los respaldos de Android y se borran al desinstalar la app."
+      ],
+      [
+        "Archivo de respaldo",
+        "Si usas Ajustes › Respaldo › Exportar, None escribe un archivo .zip con tus botones, fotos y grabaciones en el lugar que elijas. Desde ahí el archivo es tuyo: None no lo sube a ningún lado. Importar solo lee el archivo que seleccionas."
+      ],
+      [
+        "Permisos",
+        "Micrófono: para grabar los sonidos de los botones; Android lo pide la primera vez que grabas. None no pide internet, cámara, almacenamiento, ubicación, contactos ni ningún otro permiso."
+      ],
+      [
+        "Niños y niñas",
+        "None está pensada para que la configuren padres, cuidadores o terapeutas, y para que el niño o niña la use para comunicarse. Como la app no recopila ningún dato, no se recoge información de niños ni de nadie más."
+      ],
+      [
+        "Enlaces",
+        "Este sitio y la app enlazan a la página del proyecto en GitHub. Esos enlaces se abren en tu navegador, donde aplica la política de privacidad de GitHub."
+      ],
+      [
+        "Cambios y contacto",
+        "Si esta política cambia, la nueva versión se publicará en esta página con una fecha nueva. Puedes enviar preguntas en el gestor de incidencias del proyecto: <a href=\"https://github.com/gmoqa/none/issues\">github.com/gmoqa/none/issues</a>."
+      ]
+    ]
+  },
+  "pt": {
+    "title": "Política de privacidade · None",
+    "h1": "Política de privacidade",
+    "updated": "Última atualização: 8 de outubro de 2026",
+    "back": "Voltar ao None",
+    "sections": [
+      [
+        "Em resumo",
+        "O None não coleta, armazena nem compartilha dados pessoais. O app nem tem acesso à internet, então não pode enviar nada para lugar nenhum."
+      ],
+      [
+        "Fotos",
+        "Ao configurar um botão, você pode tirar uma foto com o app de câmera do aparelho ou escolher uma com o seletor de fotos do Android. O None só recebe a foto escolhida, guarda uma cópia menor para o botão e a mantém dentro do app. Ele não vê o resto da sua galeria."
+      ],
+      [
+        "Microfone",
+        "O microfone é usado só enquanto você grava o som de um botão na tela de configuração. A gravação fica dentro do app como o áudio desse botão. O None nunca escuta em segundo plano."
+      ],
+      [
+        "O que fica no seu aparelho",
+        "Botões, fotos, gravações e configurações (como o idioma) ficam no armazenamento privado do app. Não entram nos backups do Android e são apagados quando você desinstala o app."
+      ],
+      [
+        "Arquivo de backup",
+        "Se você usar Configurações › Backup › Exportar, o None grava um arquivo .zip com seus botões, fotos e gravações no lugar que você escolher. A partir daí o arquivo é seu: o None não o envia para lugar nenhum. Importar só lê o arquivo que você seleciona."
+      ],
+      [
+        "Permissões",
+        "Microfone: para gravar os sons dos botões; o Android pede na primeira vez que você grava. O None não pede internet, câmera, armazenamento, localização, contatos nem qualquer outra permissão."
+      ],
+      [
+        "Crianças",
+        "O None foi pensado para ser configurado por pais, cuidadores ou terapeutas, e usado pela criança para se comunicar. Como o app não coleta nenhum dado, nenhuma informação é coletada de crianças nem de ninguém."
+      ],
+      [
+        "Links",
+        "Este site e o app têm links para a página do projeto no GitHub. Esses links abrem no navegador, onde vale a política de privacidade do próprio GitHub."
+      ],
+      [
+        "Mudanças e contato",
+        "Se esta política mudar, a nova versão será publicada nesta página com uma nova data. Dúvidas podem ser enviadas pelo rastreador de issues do projeto: <a href=\"https://github.com/gmoqa/none/issues\">github.com/gmoqa/none/issues</a>."
+      ]
+    ]
+  },
+  "fr": {
+    "title": "Politique de confidentialité · None",
+    "h1": "Politique de confidentialité",
+    "updated": "Dernière mise à jour : 8 octobre 2026",
+    "back": "Retour à None",
+    "sections": [
+      [
+        "En bref",
+        "None ne collecte, ne conserve et ne partage aucune donnée personnelle. L’application n’a même pas accès à internet : elle ne peut rien envoyer nulle part."
+      ],
+      [
+        "Photos",
+        "Pour configurer un bouton, vous pouvez prendre une photo avec l’application appareil photo ou en choisir une avec le sélecteur de photos d’Android. None reçoit uniquement la photo choisie, en garde une copie réduite pour le bouton et la conserve dans l’application. Elle ne voit pas le reste de votre galerie."
+      ],
+      [
+        "Microphone",
+        "Le microphone sert uniquement pendant que vous enregistrez le son d’un bouton dans l’écran de configuration. L’enregistrement est conservé dans l’application comme son de ce bouton. None n’écoute jamais en arrière-plan."
+      ],
+      [
+        "Ce qui reste sur votre appareil",
+        "Les boutons, photos, enregistrements et réglages (comme la langue) sont stockés dans l’espace privé de l’application. Ils ne font pas partie des sauvegardes Android et sont supprimés lorsque vous désinstallez l’application."
+      ],
+      [
+        "Fichier de sauvegarde",
+        "Si vous utilisez Réglages › Sauvegarde › Exporter, None écrit un fichier .zip avec vos boutons, photos et enregistrements à l’endroit que vous choisissez. Ce fichier vous appartient : None ne l’envoie nulle part. Importer lit seulement le fichier que vous sélectionnez."
+      ],
+      [
+        "Autorisations",
+        "Microphone : pour enregistrer les sons des boutons ; Android la demande la première fois que vous enregistrez. None ne demande ni internet, ni appareil photo, ni stockage, ni localisation, ni contacts, ni aucune autre autorisation."
+      ],
+      [
+        "Enfants",
+        "None est conçue pour être configurée par les parents, les aidants ou les thérapeutes, et utilisée par l’enfant pour communiquer. Comme l’application ne collecte aucune donnée, aucune information n’est collectée auprès des enfants ni de personne."
+      ],
+      [
+        "Liens",
+        "Ce site et l’application renvoient à la page du projet sur GitHub. Ces liens s’ouvrent dans votre navigateur, où s’applique la politique de confidentialité de GitHub."
+      ],
+      [
+        "Modifications et contact",
+        "Si cette politique change, la nouvelle version sera publiée sur cette page avec une nouvelle date. Les questions peuvent être envoyées via le suivi des problèmes du projet : <a href=\"https://github.com/gmoqa/none/issues\">github.com/gmoqa/none/issues</a>."
+      ]
+    ]
+  }
+}
