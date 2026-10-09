@@ -1,0 +1,2 @@
+Primeira versão no Google Play.
+Telas redesenhadas, backup em um arquivo .zip e traduções completas.

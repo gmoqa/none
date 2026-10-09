@@ -1,0 +1,2 @@
+First version on Google Play.
+Redesigned screens, backup to a .zip file and complete translations.

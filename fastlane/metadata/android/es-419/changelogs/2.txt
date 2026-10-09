@@ -1,0 +1,2 @@
+Primera versión en Google Play.
+Pantallas rediseñadas, respaldo en un archivo .zip y traducciones completas.

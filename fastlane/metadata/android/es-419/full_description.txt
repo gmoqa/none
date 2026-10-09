@@ -1,0 +1,22 @@
+None es un tablero de comunicación simple (CAA) para niños y niñas autistas no verbales y para sus familias. Tu hijo o hija toca la foto de lo que quiere y la tablet lo dice en voz alta, con la voz de alguien que quiere.
+
+CÓMO FUNCIONA
+• Saca una foto de su vaso, su comida o su lugar favorito, o elige una de la galería.
+• Graba la palabra como la dicen en casa. Los silencios del principio y del final se recortan solos.
+• Tu hijo o hija toca el botón y escucha tu voz. Cada botón suena siempre igual: predecible y fácil de aprender.
+
+PENSADA PARA SER TRANQUILA
+• En pantalla solo están los botones: sin menús, sin avisos, nada que parpadee.
+• Botones grandes, con imágenes claras y colores suaves.
+• Los ajustes se abren tocando tres veces una esquina, para que nada cambie por accidente.
+
+PARA FAMILIAS, CUIDADORES Y TERAPEUTAS
+• Empieza con seis botones de ejemplo ya grabados en tu idioma.
+• Hasta 12 botones: cámbialos, bórralos o agrega los tuyos cuando quieras.
+• Respaldo: exporta todos los botones, fotos y grabaciones a un solo archivo .zip e impórtalo en otra tablet.
+• Interfaz en 9 idiomas; voces de ejemplo en español, inglés, portugués, francés y alemán.
+
+PRIVACIDAD
+None ni siquiera tiene acceso a internet. Las fotos y las grabaciones se quedan en el dispositivo. Sin cuentas, sin publicidad, sin rastreo.
+
+Gratis y de código abierto: github.com/gmoqa/none

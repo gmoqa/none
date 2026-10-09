@@ -1,0 +1,22 @@
+None is a simple communication board (AAC) for non-verbal autistic children and the families who support them. Your child taps the picture of what they want and the tablet says it out loud, in the voice of someone they love.
+
+HOW IT WORKS
+• Take a photo of their cup, their food or their favorite place, or pick one from the gallery.
+• Record the word the way you say it at home. The silence at the start and end is trimmed automatically.
+• Your child taps the button and hears your voice. Each button always sounds the same: predictable and easy to learn.
+
+MADE TO BE CALM
+• Only the buttons are on screen: no menus, no pop-ups, nothing that flashes.
+• Big buttons with clear pictures and soft colors.
+• Settings open by tapping a corner three times, so nothing changes by accident.
+
+FOR FAMILIES, CAREGIVERS AND THERAPISTS
+• Starts with six example buttons already recorded in your language.
+• Up to 12 buttons: change them, delete them or add your own whenever you want.
+• Backup: export every button, photo and recording to a single .zip file and import it on another tablet.
+• Interface in 9 languages; example voices in English, Spanish, Portuguese, French and German.
+
+PRIVACY
+None doesn't even have internet access. Photos and recordings stay on the device. No accounts, no ads, no tracking.
+
+Free and open source: github.com/gmoqa/none
