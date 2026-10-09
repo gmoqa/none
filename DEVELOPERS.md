@@ -4,164 +4,92 @@ Technical documentation for building and contributing to None.
 
 ## Tech Stack
 
-- **Kotlin Multiplatform** - Shared business logic across platforms
-- **Android SDK 34** (min API 21 - Android 5.0+)
-- **SwiftUI** (iOS)
-- **Google Drive API** (optional cloud sync)
-- **Material Design 3** (Android)
-- **Local JSON storage** with cloud sync
+- **Android**: Kotlin, Views + Material 3, compileSdk/targetSdk 36, minSdk 26 (Android 8.0+)
+- **Shared module**: Kotlin Multiplatform (models, constants, local storage, audio)
+- **iOS**: SwiftUI app in `iosApp/` — paused; Android comes first
+- Fully offline: no network permission, no analytics, no accounts
 
 ## Architecture
 
-### Kotlin Multiplatform Structure
-
 ```
 shared/
-├── commonMain/      # Shared code (constants, models)
-├── androidMain/     # Android-specific implementations
-└── iosMain/         # iOS-specific implementations
+├── commonMain/      # Models, constants, storage/audio interfaces
+├── androidMain/     # LocalStorageImpl, audio recorder/player, file helpers
+└── iosMain/         # iOS implementations (paused)
+app/src/main/java/org/none/android/
+├── MainActivity               # The board (immersive, ViewPager2 of buttons)
+├── ConfigureButtonActivity    # Photo/gallery image, label, audio recording
+├── SettingsActivity           # Edit mode, backup, language
+├── LanguageSelectionActivity  # First launch
+├── LauncherActivity           # Routes to language selection or the board
+├── Backup                     # Export/import filesDir as a .zip (Storage Access Framework)
+├── Images                     # Downscale + EXIF-rotate images once, on save
+└── SystemBars                 # Edge-to-edge insets / immersive mode
 ```
 
-### Key Components
-
-- **Shared Constants**: ButtonConstants, PreferencesKeys, ValidationConstants
-- **Storage Pattern**: Automatic fallback from Drive to local storage
-- **MVP Pattern**: Clean separation of concerns
-- **Services**: AudioRecorderService, AudioPlayerService, StorageService
-
-### Storage Strategy
-
-The app uses a delegator pattern:
-- `StorageService` - Routes to local or cloud storage
-- `LocalStorageService` - JSON files in app's private storage
-- `DriveStorageService` - Optional Google Drive sync
-
-All operations attempt Drive sync first (if enabled), then fall back to local storage automatically.
+All data lives in the app's private `filesDir`: `button_configs.json`, `images/`, `audio/`.
+Android backup is disabled (`allowBackup=false`, `data_extraction_rules.xml`); users move their
+data with **Settings → Backup**.
 
 ## Building from Source
 
-### Prerequisites
+Prerequisites: JDK 21+, Android SDK with platform 36.
 
-- Android Studio (Arctic Fox or newer)
-- JDK 11 or higher
-- Xcode (for iOS development)
-- Git
-
-### Android
-
-1. Clone the repository
 ```bash
 git clone https://github.com/gmoqa/none.git
 cd none
+./gradlew assembleDebug        # debug APK
+./gradlew installDebug         # install on a connected device
+./gradlew test lint            # unit tests and lint (lint errors fail the build)
 ```
 
-2. Open in Android Studio
-3. Sync Gradle dependencies
-4. Build and run
-```bash
-./gradlew assembleDebug
-./gradlew installDebug
+### Release signing
+
+Signing credentials never live in the repo. Add them to `~/.gradle/gradle.properties`:
+
+```properties
+NONE_STORE_FILE=/path/to/none-release.jks
+NONE_STORE_PASSWORD=...
+NONE_KEY_ALIAS=none-release
+NONE_KEY_PASSWORD=...
 ```
 
-### iOS
+Without them, `assembleRelease` produces an unsigned APK.
 
-1. Open `iosApp/TeaBoard.xcodeproj` in Xcode
-2. Select target device or simulator
-3. Build and run (Cmd+R)
+### iOS (paused)
 
-### Shared Module
-
-Build the shared Kotlin Multiplatform module:
-```bash
-./gradlew :shared:build
-```
-
-## Optional: Google Drive Setup
-
-Google Drive sync is optional. The app works in offline mode by default.
-
-To enable Drive sync during development:
-
-1. Create a project in Google Cloud Console
-2. Enable Google Drive API
-3. Configure OAuth 2.0 credentials
-4. Get SHA-1 fingerprint:
-```bash
-keytool -list -v -keystore ~/.android/debug.keystore \
-  -alias androiddebugkey -storepass android -keypass android
-```
-
-See `GOOGLE_DRIVE_SETUP.md` for detailed instructions.
+`iosApp/TeaBoard.xcodeproj` — not maintained right now. The shared module's iOS targets are
+skipped automatically on non-macOS hosts.
 
 ## Project Structure
 
 ```
 none/
-├── app/                    # Android app
-│   ├── src/main/java/      # Kotlin source code
-│   └── src/main/res/       # Android resources
-├── shared/                 # Kotlin Multiplatform shared code
-│   ├── src/commonMain/     # Shared constants and models
-│   ├── src/androidMain/    # Android implementations
-│   └── src/iosMain/        # iOS implementations
-├── iosApp/                 # iOS app (SwiftUI)
-│   └── TeaBoard/
-├── docs/                   # Landing page (GitHub Pages)
-└── documentation/          # Project documentation
+├── app/       # Android app
+├── shared/    # Kotlin Multiplatform shared code
+├── iosApp/    # iOS app (SwiftUI, paused)
+├── art/       # Icon exports (store/web assets)
+├── site/      # Landing source: template, strings (en/es/pt/fr), privacy policy
+├── tools/     # build_site.py
+└── docs/      # Generated landing, served by GitHub Pages at noneapp.org
 ```
 
-## Common Gradle Commands
+### Website
+
+`docs/` is generated; edit `site/` and run (same system as [Shusher](https://github.com/gmoqa/shusher)):
 
 ```bash
-# Clean build
-./gradlew clean
-
-# Build debug APK
-./gradlew assembleDebug
-
-# Build release APK
-./gradlew assembleRelease
-
-# Run tests
-./gradlew test
-
-# Check for dependency updates
-./gradlew dependencyUpdates
-
-# Lint checks
-./gradlew lint
-
-# Generate signing report (SHA-1)
-./gradlew signingReport
+python3 tools/build_site.py          # pages + sitemap
+python3 tools/build_site.py --og     # also share images (needs google-chrome and ImageMagick)
+python3 tools/build_site.py --play   # also the Google Play feature graphic
 ```
 
 ## Contributing
 
-Contributions are welcome! Please:
-
-1. Fork the repository
-2. Create a feature branch
-3. Make your changes
-4. Test thoroughly on both platforms
-5. Submit a pull request
-
-### Code Style
-
-- Follow Kotlin coding conventions
-- Use meaningful variable and function names
-- Add comments for complex logic
-- Keep functions small and focused
-
-### Testing
-
-- Test on real Android devices (not just emulators)
-- Test on iOS simulators and physical devices
-- Test offline mode
-- Test with and without Google Drive sync
-
-## Release Process
-
-See `DEPLOYMENT_CHECKLIST.md` (Android) and `IOS_DEPLOYMENT_CHECKLIST.md` (iOS) for deployment guides.
+1. Fork the repository and create a feature branch
+2. Keep it simple: no new dependencies for what a few lines can do
+3. Run `./gradlew test lint` and test on a real device
+4. Submit a pull request
 
 ## License
 

@@ -18,15 +18,15 @@ None helps non-verbal people communicate through customizable boards with images
 - Built-in audio recording for personalized sounds
 - Camera and gallery support for button images
 - Works offline - no internet required
-- Optional cloud sync across devices
+- Backup and restore with a single .zip file
+- No accounts, no ads, no tracking
 - Clean, distraction-free interface
 - Multi-language support (ES, EN, FR, PT, DE, AR, IT, JA, ZH)
-- Available on Android and iOS
+- Android first (iOS paused)
 
 ## Download
 
 - **Android**: [Google Play Store](https://play.google.com/store) (coming soon)
-- **iOS**: [App Store](https://apps.apple.com) (coming soon)
 
 ## For Developers
 
