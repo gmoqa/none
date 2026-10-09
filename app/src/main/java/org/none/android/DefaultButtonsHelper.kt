@@ -3,7 +3,7 @@ package org.none.android
 import android.content.Context
 import android.util.Log
 import org.none.android.models.ButtonConfig
-import org.none.android.storage.StorageService
+import org.none.android.storage.ILocalStorage
 import java.io.File
 import java.io.FileOutputStream
 
@@ -15,7 +15,7 @@ object DefaultButtonsHelper {
      * Check if this is the first launch (no buttons configured)
      */
     fun isFirstLaunch(context: Context): Boolean {
-        val prefs = context.getSharedPreferences("TeaBoardPrefs", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         return !prefs.getBoolean("default_buttons_created", false)
     }
 
@@ -23,7 +23,7 @@ object DefaultButtonsHelper {
      * Mark default buttons as created
      */
     fun markDefaultButtonsCreated(context: Context) {
-        val prefs = context.getSharedPreferences("TeaBoardPrefs", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val currentLanguage = LocaleHelper.getSavedLanguage(context)
         prefs.edit()
             .putBoolean("default_buttons_created", true)
@@ -35,7 +35,7 @@ object DefaultButtonsHelper {
      * Check if default buttons need to be recreated due to language change
      */
     fun shouldRecreateDefaultButtons(context: Context): Boolean {
-        val prefs = context.getSharedPreferences("TeaBoardPrefs", Context.MODE_PRIVATE)
+        val prefs = context.getSharedPreferences(PREFS_NAME, Context.MODE_PRIVATE)
         val buttonsCreated = prefs.getBoolean("default_buttons_created", false)
 
         if (!buttonsCreated) {
@@ -52,7 +52,7 @@ object DefaultButtonsHelper {
     /**
      * Create default button configurations
      */
-    suspend fun createDefaultButtons(context: Context, storageService: StorageService) {
+    suspend fun createDefaultButtons(context: Context, storage: ILocalStorage) {
         // Detect current language and determine voice folder
         val currentLanguage = LocaleHelper.getSavedLanguage(context)
         val systemLanguage = if (currentLanguage.isEmpty()) {
@@ -77,42 +77,42 @@ object DefaultButtonsHelper {
                 labelResId = R.string.default_button_juice,
                 imageAssetFileName = "juice.png",
                 audioAssetFileName = "juice.mp3",
-                color = "#4A90E2" // Soft Blue
+                color = "#D3ECFA"
             ),
             ButtonData(
                 buttonId = 2,
                 labelResId = R.string.default_button_food,
                 imageAssetFileName = "fruits.png",
                 audioAssetFileName = "puree.mp3",
-                color = "#72C604" // Sage Green
+                color = "#E3F5CF"
             ),
             ButtonData(
                 buttonId = 3,
                 labelResId = R.string.default_button_diaper,
                 imageAssetFileName = "diaper.png",
                 audioAssetFileName = "diaper.mp3",
-                color = "#B4A7D6" // Muted Lavender
+                color = "#E8E4F0"
             ),
             ButtonData(
                 buttonId = 4,
                 labelResId = R.string.default_button_walk,
                 imageAssetFileName = "park.png",
                 audioAssetFileName = "park.mp3",
-                color = "#BCD19E" // Mint Green
+                color = "#E9F1DC"
             ),
             ButtonData(
                 buttonId = 5,
                 labelResId = R.string.default_button_snack,
                 imageAssetFileName = "cookie.png",
                 audioAssetFileName = "snack.mp3",
-                color = "#F4A582" // Soft Coral
+                color = "#FCE3D6"
             ),
             ButtonData(
                 buttonId = 6,
                 labelResId = R.string.default_button_school,
                 imageAssetFileName = "school.png",
                 audioAssetFileName = "school.mp3",
-                color = "#8AB4D6" // Light Blue
+                color = "#DCE8F4"
             )
         )
 
@@ -135,16 +135,12 @@ object DefaultButtonsHelper {
             val config = ButtonConfig(
                 buttonId = buttonData.buttonId,
                 label = label,
-                imageUrl = "", // Legacy field
-                audioUrl = "", // Legacy field
                 imagePath = imageFile?.absolutePath ?: "",
                 audioPath = audioFile?.absolutePath ?: "",
-                driveImageId = "",
-                driveAudioId = "",
                 backgroundColor = buttonData.color
             )
 
-            storageService.saveButtonConfig(config)
+            storage.saveButtonConfig(config)
         }
 
         markDefaultButtonsCreated(context)

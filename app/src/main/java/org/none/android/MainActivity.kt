@@ -5,44 +5,32 @@ import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
-import android.os.Build
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
 import android.view.View
-import android.view.WindowInsets
-import android.view.WindowInsetsController
 import android.view.WindowManager
 import android.widget.Button
 import android.widget.ImageView
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.button.MaterialButton
 import androidx.lifecycle.lifecycleScope
-import com.bumptech.glide.Glide
 import org.none.android.models.ButtonConfig
 import org.none.android.audio.AudioPlayer
 import org.none.android.audio.AndroidAudioPlayer
-import org.none.android.storage.StorageService
-import org.none.android.services.StorageServiceFactory
-import org.none.android.services.AnalyticsService
-import org.none.android.utils.toFile
-import org.none.android.utils.toPlatformFile
-import org.none.android.constants.PreferencesKeys
-import com.google.android.gms.auth.api.signin.GoogleSignIn
-import com.google.android.gms.auth.api.signin.GoogleSignInClient
-import com.google.android.gms.auth.api.signin.GoogleSignInOptions
-import com.google.api.services.drive.DriveScopes
+import org.none.android.storage.ILocalStorage
+import org.none.android.storage.LocalStorageImpl
+import org.none.android.storage.FileProvider
 import kotlinx.coroutines.launch
 import java.io.File
 
 class MainActivity : AppCompatActivity() {
 
-    private lateinit var googleSignInClient: GoogleSignInClient
     private lateinit var audioPlayer: AudioPlayer
-    private lateinit var storageService: StorageService
-    private lateinit var analyticsService: AnalyticsService
+    private lateinit var storage: ILocalStorage
 
     private var isEditMode = false
     private var buttonConfigs = listOf<ButtonConfig>()
@@ -54,12 +42,25 @@ class MainActivity : AppCompatActivity() {
     private lateinit var fabSettingsHidden: com.google.android.material.floatingactionbutton.FloatingActionButton
     private lateinit var btnExitEditMode: MaterialButton
 
+    private val configureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        if (result.resultCode == ConfigureButtonActivity.RESULT_CONFIGURED) {
+            loadButtonConfigurations()
+            Toast.makeText(this, getString(R.string.config_saved_short), Toast.LENGTH_SHORT).show()
+        }
+    }
+
+    private val settingsLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        when (result.resultCode) {
+            SettingsActivity.RESULT_TOGGLE_EDIT ->
+                if (result.data?.getBooleanExtra(SettingsActivity.EXTRA_TOGGLE_EDIT_MODE, false) == true) toggleEditMode()
+            RESULT_OK -> loadButtonConfigurations() // Data was imported from a backup
+        }
+    }
+
     private var settingsIconTapCount = 0
     private var lastTapTime = 0L
 
     companion object {
-        private const val REQUEST_CONFIGURE_BUTTON = 101
-        private const val REQUEST_SETTINGS = 102
         private const val MAX_BUTTONS = 12  // TODO: Consider migrating to shared constant
 
         // Animation constants
@@ -83,13 +84,6 @@ class MainActivity : AppCompatActivity() {
         // Image padding constants
         private const val IMAGE_PADDING_DP = 8
         private const val IMAGE_BOTTOM_PADDING_DP = 48
-
-        // Button color cycle (extended for 12 buttons)
-        // Note: First 6 colors should match ButtonConstants for consistency
-        private val BUTTON_COLORS = listOf(
-            "#4A90E2", "#72C604", "#B4A7D6", "#BCD19E", "#F4A582", "#8AB4D6",
-            "#A8D8EA", "#FFD3B6", "#D4A5A5", "#9FD8CB", "#C5A3E0", "#F4C87A"
-        )
     }
 
     private var currentLanguage: String = ""
@@ -103,7 +97,7 @@ class MainActivity : AppCompatActivity() {
         setContentView(R.layout.activity_main)
 
         // Configurar fullscreen edge-to-edge (después de setContentView)
-        setupFullscreen()
+        hideSystemBars()
 
         // Mantener pantalla encendida durante uso
         window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
@@ -133,61 +127,9 @@ class MainActivity : AppCompatActivity() {
         // adapter.cancelAllAnimations() // TODO: Implement for pager adapter if needed
     }
 
-    private fun setupFullscreen() {
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            // Android 11+ (API 30+) - Usar WindowInsetsController
-            window.setDecorFitsSystemWindows(false)
-            window.insetsController?.let { controller ->
-                controller.hide(WindowInsets.Type.statusBars() or WindowInsets.Type.navigationBars())
-                controller.systemBarsBehavior = WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE
-            }
-        } else {
-            // Android 10 y anteriores - Usar flags legacy
-            @Suppress("DEPRECATION")
-            window.decorView.systemUiVisibility = (
-                View.SYSTEM_UI_FLAG_FULLSCREEN
-                or View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                or View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                or View.SYSTEM_UI_FLAG_LAYOUT_STABLE
-                or View.SYSTEM_UI_FLAG_LAYOUT_FULLSCREEN
-                or View.SYSTEM_UI_FLAG_LAYOUT_HIDE_NAVIGATION
-            )
-        }
-    }
-
     private fun initializeServices() {
         audioPlayer = AndroidAudioPlayer(this)
-        storageService = StorageServiceFactory.create(this)
-        analyticsService = AnalyticsService.getInstance(this)
-
-        // Log app opened
-        analyticsService.logAppOpened()
-        analyticsService.logScreenView("Main Screen", "MainActivity")
-
-        val gso = GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
-            .requestEmail()
-            .build()
-        googleSignInClient = GoogleSignIn.getClient(this, gso)
-
-        // Initialize Drive service only if sync is enabled
-        val syncEnabled = getSharedPreferences("TeaBoardPrefs", MODE_PRIVATE)
-            .getBoolean(PreferencesKeys.Sync.SYNC_ENABLED, PreferencesKeys.Defaults.SYNC_ENABLED)
-
-        if (syncEnabled) {
-            lifecycleScope.launch {
-                try {
-                    storageService.initialize()
-                } catch (e: Exception) {
-                    Toast.makeText(this@MainActivity, getString(R.string.error_initializing_drive, e.message), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
-
-        // Set user properties
-        val configuredCount = getSharedPreferences("TeaBoardPrefs", MODE_PRIVATE)
-            .getInt("configured_buttons_count", 0)
-        analyticsService.setButtonsConfiguredCount(configuredCount)
-        analyticsService.setUsesGoogleDrive(syncEnabled)
+        storage = LocalStorageImpl(this, FileProvider(this))
     }
 
     private fun initializeViews() {
@@ -252,7 +194,7 @@ class MainActivity : AppCompatActivity() {
                 val remaining = SETTINGS_TAP_COUNT_REQUIRED - settingsIconTapCount
                 Toast.makeText(
                     this,
-                    "Toca $remaining vez/veces más para acceder a configuración",
+                    resources.getQuantityString(R.plurals.taps_to_settings, remaining, remaining),
                     Toast.LENGTH_SHORT
                 ).show()
             }
@@ -263,19 +205,12 @@ class MainActivity : AppCompatActivity() {
     private fun toggleEditMode() {
         isEditMode = !isEditMode
 
-        // Log mode toggle
-        analyticsService.logModeToggled(if (isEditMode) "edit" else "use")
-
         if (isEditMode) {
             Toast.makeText(this, getString(R.string.edit_mode_activated), Toast.LENGTH_LONG).show()
-            // Show visual indicator that edit mode is active
-            window.statusBarColor = getColor(android.R.color.holo_orange_dark)
             btnExitEditMode.visibility = View.VISIBLE
             fabAddButton.visibility = View.VISIBLE
         } else {
             Toast.makeText(this, getString(R.string.use_mode_activated), Toast.LENGTH_SHORT).show()
-            // Restore normal status bar color
-            window.statusBarColor = getColor(R.color.md_theme_background)
             btnExitEditMode.visibility = View.GONE
             fabAddButton.visibility = View.GONE
         }
@@ -289,26 +224,9 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun openConfigureDialog(buttonId: Int) {
-        val intent = Intent(this, ConfigureButtonActivity::class.java)
-        intent.putExtra(ConfigureButtonActivity.EXTRA_BUTTON_ID, buttonId)
-        startActivityForResult(intent, REQUEST_CONFIGURE_BUTTON)
-    }
-
-    override fun onActivityResult(requestCode: Int, resultCode: Int, data: Intent?) {
-        super.onActivityResult(requestCode, resultCode, data)
-
-        if (requestCode == REQUEST_CONFIGURE_BUTTON && resultCode == ConfigureButtonActivity.RESULT_CONFIGURED) {
-            // Recargar configuraciones
-            loadButtonConfigurations()
-            Toast.makeText(this, getString(R.string.config_saved_short), Toast.LENGTH_SHORT).show()
-        } else if (requestCode == REQUEST_SETTINGS && resultCode == SettingsActivity.RESULT_TOGGLE_EDIT) {
-            // Toggle edit mode when coming back from settings
-            data?.let {
-                if (it.getBooleanExtra(SettingsActivity.EXTRA_TOGGLE_EDIT_MODE, false)) {
-                    toggleEditMode()
-                }
-            }
-        }
+        configureLauncher.launch(
+            Intent(this, ConfigureButtonActivity::class.java).putExtra(ConfigureButtonActivity.EXTRA_BUTTON_ID, buttonId)
+        )
     }
 
     private fun loadButtonConfigurations() {
@@ -316,11 +234,11 @@ class MainActivity : AppCompatActivity() {
             try {
                 // Check if default buttons need to be created or recreated (language change)
                 if (DefaultButtonsHelper.shouldRecreateDefaultButtons(this@MainActivity)) {
-                    DefaultButtonsHelper.createDefaultButtons(this@MainActivity, storageService)
+                    DefaultButtonsHelper.createDefaultButtons(this@MainActivity, storage)
                 }
 
                 // Load all button configurations from storage
-                val configs = storageService.getAllButtonConfigs()
+                val configs = storage.getAllButtonConfigs()
                 buttonConfigs = configs
 
                 // Update pager adapter with new data
@@ -338,60 +256,6 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun checkImageHasTransparency(file: File): Boolean {
-        return try {
-            // Use inSampleSize to reduce memory usage
-            val options = BitmapFactory.Options().apply {
-                inJustDecodeBounds = false
-                inSampleSize = 4 // Load a smaller version for transparency check
-            }
-            val bitmap = BitmapFactory.decodeFile(file.absolutePath, options)
-
-            if (bitmap == null) return false
-
-            // Check if image has alpha channel
-            val hasAlpha = bitmap.hasAlpha()
-
-            // If it has alpha channel, check if there's actual transparency
-            if (hasAlpha) {
-                // Sample a few pixels to check for transparency
-                val width = bitmap.width
-                val height = bitmap.height
-                var foundTransparent = false
-
-                // Check corners and center
-                val checkPoints = listOf(
-                    0 to 0,  // top-left
-                    width - 1 to 0,  // top-right
-                    0 to height - 1,  // bottom-left
-                    width - 1 to height - 1,  // bottom-right
-                    width / 2 to height / 2  // center
-                )
-
-                for ((x, y) in checkPoints) {
-                    if (x < width && y < height) {
-                        val pixel = bitmap.getPixel(x, y)
-                        val alpha = android.graphics.Color.alpha(pixel)
-                        if (alpha < 255) {
-                            foundTransparent = true
-                            break
-                        }
-                    }
-                }
-
-                bitmap.recycle()
-                foundTransparent
-            } else {
-                false
-            }
-        } catch (e: Exception) {
-            if (BuildConfig.DEBUG) {
-                e.printStackTrace()
-            }
-            false
-        }
-    }
-
     private fun playButtonSound(buttonId: Int) {
         val config = buttonConfigs.firstOrNull { it.buttonId == buttonId }
 
@@ -404,79 +268,16 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Log button press
-        analyticsService.logButtonPressed(buttonId)
-
-        lifecycleScope.launch {
-            var attempt = 0
-            val maxRetries = 3
-            var audioFile: File? = null
-
-            while (attempt < maxRetries && audioFile == null) {
-                try {
-                    attempt++
-
-                    audioFile = if (config.audioPath.isNotEmpty() && File(config.audioPath).exists()) {
-                        File(config.audioPath)
-                    } else if (config.audioUrl.isNotEmpty()) {
-                        // Descargar audio si no existe localmente (con reintentos)
-                        val audioDir = File(filesDir, "audio")
-                        if (!audioDir.exists()) audioDir.mkdirs()
-
-                        // Exponential backoff: 500ms, 1000ms, 2000ms
-                        if (attempt > 1) {
-                            kotlinx.coroutines.delay(500L * (1 shl (attempt - 1)))
-                        }
-
-                        storageService.downloadAudio(config.audioUrl, buttonId, audioDir.toPlatformFile()).toFile()
-                    } else {
-                        if (BuildConfig.DEBUG) {
-                            android.util.Log.d("MainActivity", "No audio configured for button $buttonId")
-                        }
-                        runOnUiThread {
-                            Toast.makeText(this@MainActivity, getString(R.string.configure_first), Toast.LENGTH_SHORT).show()
-                        }
-                        null
-                    }
-                } catch (e: Exception) {
-                    if (BuildConfig.DEBUG) {
-                        android.util.Log.e("MainActivity", "Audio download attempt $attempt failed", e)
-                    }
-
-                    if (attempt >= maxRetries) {
-                        // All retries failed - show retry dialog
-                        runOnUiThread {
-                            showAudioErrorDialog(buttonId)
-                        }
-                    }
-                }
-            }
-
-            audioFile?.let { file ->
-                runOnUiThread {
-                    audioPlayer.playAudio(file.absolutePath)
-                }
-            }
+        val audioFile = File(config.audioPath)
+        if (config.audioPath.isEmpty() || !audioFile.exists()) {
+            Toast.makeText(this, getString(R.string.configure_first), Toast.LENGTH_SHORT).show()
+            return
         }
-    }
-
-    /**
-     * Shows dialog when audio playback fails after all retries
-     */
-    private fun showAudioErrorDialog(buttonId: Int) {
-        AlertDialog.Builder(this)
-            .setTitle("Error de audio")
-            .setMessage("No se pudo reproducir el audio. ¿Quieres volver a grabar el sonido?")
-            .setPositiveButton("Volver a grabar") { _, _ ->
-                openConfigureDialog(buttonId)
-            }
-            .setNegativeButton("Cancelar", null)
-            .show()
+        audioPlayer.playAudio(audioFile.absolutePath)
     }
 
     private fun openSettings() {
-        val intent = Intent(this, SettingsActivity::class.java)
-        startActivityForResult(intent, REQUEST_SETTINGS)
+        settingsLauncher.launch(Intent(this, SettingsActivity::class.java))
     }
 
     /**
@@ -495,11 +296,6 @@ class MainActivity : AppCompatActivity() {
     /**
      * Get color for a button based on its ID
      */
-    private fun getButtonColor(buttonId: Int): String {
-        val colorIndex = (buttonId - 1) % BUTTON_COLORS.size
-        return BUTTON_COLORS[colorIndex]
-    }
-
     /**
      * Handle add button click
      */
@@ -541,15 +337,18 @@ class MainActivity : AppCompatActivity() {
     private fun deleteButton(buttonId: Int) {
         lifecycleScope.launch {
             try {
-                // Delete from storage
-                storageService.deleteButtonConfig(buttonId)
+                // Delete the media the config points to (timestamped files), then the config itself
+                buttonConfigs.firstOrNull { it.buttonId == buttonId }?.let { config ->
+                    listOf(config.imagePath, config.audioPath).filter { it.isNotEmpty() }.forEach { File(it).delete() }
+                }
+                storage.deleteButtonConfig(buttonId)
 
                 // Reload configurations to update UI
                 loadButtonConfigurations()
 
-                Toast.makeText(this@MainActivity, "Botón eliminado", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, getString(R.string.button_deleted), Toast.LENGTH_SHORT).show()
             } catch (e: Exception) {
-                Toast.makeText(this@MainActivity, "Error al eliminar: ${e.message}", Toast.LENGTH_SHORT).show()
+                Toast.makeText(this@MainActivity, getString(R.string.delete_error, e.message), Toast.LENGTH_SHORT).show()
             }
         }
     }

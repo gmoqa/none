@@ -1,4 +1,4 @@
-package com.example.teaboard
+package org.none.android
 
 import android.content.Context
 import android.content.SharedPreferences

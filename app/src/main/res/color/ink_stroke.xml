@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Text field outline: ink in every state, like the rest of the outlines.
+     Needs more than one state: Material only uses a stateful list for the unfocused outline. -->
+<selector xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:state_focused="true" android:color="@color/ink" />
+    <item android:color="@color/ink" />
+</selector>

@@ -8,12 +8,12 @@ import android.view.HapticFeedbackConstants
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
-import android.widget.Button
 import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.TextView
 import android.widget.ProgressBar
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
+import org.none.android.Images
 import org.none.android.R
 import org.none.android.models.ButtonConfig
 import java.io.File
@@ -40,7 +40,7 @@ class ButtonCardAdapter(
         val image: ImageView = view.findViewById(R.id.imgButton)
         val progress: ProgressBar? = view.findViewById(R.id.progressButton)
         val deleteIcon: ImageView = view.findViewById(R.id.imgDelete)
-        val label: Button = view.findViewById(R.id.btnLabel)
+        val label: TextView = view.findViewById(R.id.btnLabel)
     }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ButtonViewHolder {
@@ -58,15 +58,15 @@ class ButtonCardAdapter(
             val drawable = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
                 setColor(color)
-                cornerRadius = 12f * holder.cardContent.context.resources.displayMetrics.density
+                cornerRadius = 16f * holder.cardContent.context.resources.displayMetrics.density
             }
             holder.cardContent.background = drawable
         } catch (e: Exception) {
             // Fallback to default color if parsing fails
             val drawable = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                setColor(Color.parseColor("#6B4CE6"))
-                cornerRadius = 12f * holder.cardContent.context.resources.displayMetrics.density
+                setColor(holder.card.context.getColor(R.color.sprout))
+                cornerRadius = 16f * holder.cardContent.context.resources.displayMetrics.density
             }
             holder.cardContent.background = drawable
         }
@@ -94,19 +94,13 @@ class ButtonCardAdapter(
                 holder.image.setPadding(paddingSidesPx, paddingTopPx, paddingSidesPx, paddingBottomPx)
                 holder.image.scaleType = ImageView.ScaleType.FIT_CENTER
 
-                Glide.with(holder.image.context)
-                    .load(imageFile)
-                    .fitCenter()
-                    .into(holder.image)
+                holder.image.setImageBitmap(Images.decode(imageFile))
             } else {
                 // User uploaded images: use full space
                 holder.image.setPadding(0, 0, 0, 0)
                 holder.image.scaleType = ImageView.ScaleType.CENTER_CROP
 
-                Glide.with(holder.image.context)
-                    .load(imageFile)
-                    .centerCrop()
-                    .into(holder.image)
+                holder.image.setImageBitmap(Images.decode(imageFile))
             }
         } else {
             holder.image.setImageDrawable(null)
@@ -171,13 +165,13 @@ class ButtonCardAdapter(
 
             // Orange overlay on image
             holder.image.setColorFilter(
-                Color.parseColor("#66FF6600"),
+                Color.parseColor("#33E8684A"),
                 PorterDuff.Mode.SRC_ATOP
             )
 
             // Pulsing border animation - animate the outer frame's background color
-            val startColor = Color.parseColor("#FF6600")  // Orange
-            val endColor = Color.parseColor("#FFAA00")    // Lighter orange
+            val startColor = holder.card.context.getColor(R.color.warm)
+            val endColor = Color.parseColor("#F4A582")
 
             val animator = ValueAnimator.ofArgb(startColor, endColor).apply {
                 duration = 1000
@@ -187,7 +181,7 @@ class ButtonCardAdapter(
                     val drawable = GradientDrawable().apply {
                         shape = GradientDrawable.RECTANGLE
                         setColor(animation.animatedValue as Int)
-                        cornerRadius = 16f * density
+                        cornerRadius = 20f * density
                     }
                     holder.card.background = drawable
                 }
@@ -199,8 +193,8 @@ class ButtonCardAdapter(
             // Disable edit mode: restore black border, remove overlay
             val drawable = GradientDrawable().apply {
                 shape = GradientDrawable.RECTANGLE
-                setColor(Color.parseColor("#000000"))
-                cornerRadius = 16f * density
+                setColor(holder.card.context.getColor(R.color.ink))
+                cornerRadius = 20f * density
             }
             holder.card.background = drawable
             holder.image.clearColorFilter()
@@ -214,7 +208,6 @@ class ButtonCardAdapter(
 
     override fun onViewRecycled(holder: ButtonViewHolder) {
         super.onViewRecycled(holder)
-        // Clean up Glide to prevent memory leaks
-        Glide.with(holder.image.context).clear(holder.image)
+        holder.image.setImageDrawable(null)
     }
 }

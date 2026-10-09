@@ -2,11 +2,12 @@ package org.none.android
 
 import android.content.Context
 import android.content.res.Configuration
-import android.os.Build
 import java.util.Locale
 
+/** Legacy file name (the app was called TeaBoard); kept so existing installs keep their settings. */
+const val PREFS_NAME = "TeaBoardPrefs"
+
 object LocaleHelper {
-    private const val PREFS_NAME = "TeaBoardPrefs"
     private const val KEY_LANGUAGE = "app_language"
 
     /**
@@ -113,18 +114,12 @@ object LocaleHelper {
      * Update app resources with new locale
      */
     private fun updateResources(context: Context, languageCode: String): Context {
-        val locale = Locale(languageCode)
+        val locale = Locale.forLanguageTag(languageCode)
         Locale.setDefault(locale)
 
         val config = Configuration(context.resources.configuration)
         config.setLocale(locale)
 
-        return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N) {
-            context.createConfigurationContext(config)
-        } else {
-            @Suppress("DEPRECATION")
-            context.resources.updateConfiguration(config, context.resources.displayMetrics)
-            context
-        }
+        return context.createConfigurationContext(config)
     }
 }

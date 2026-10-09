@@ -3,7 +3,6 @@ package org.none.android
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
-import android.media.AudioManager
 import android.media.MediaPlayer
 import android.os.Bundle
 import android.util.Log
@@ -17,10 +16,8 @@ import androidx.activity.OnBackPressedCallback
 import androidx.appcompat.app.AppCompatActivity
 import androidx.recyclerview.widget.GridLayoutManager
 import androidx.recyclerview.widget.RecyclerView
-import com.bumptech.glide.Glide
 import com.google.android.material.button.MaterialButton
 import com.google.android.material.card.MaterialCardView
-import org.none.android.services.AnalyticsService
 import java.util.Locale
 
 class LanguageSelectionActivity : AppCompatActivity() {
@@ -29,7 +26,6 @@ class LanguageSelectionActivity : AppCompatActivity() {
     private lateinit var adapter: LanguageAdapter
     private lateinit var btnContinue: MaterialButton
     private lateinit var tvWelcomeTitle: TextView
-    private lateinit var analyticsService: AnalyticsService
 
     private var selectedLanguage: String? = null
     private var popMediaPlayer: MediaPlayer? = null
@@ -45,7 +41,6 @@ class LanguageSelectionActivity : AppCompatActivity() {
     data class Language(val code: String, val nameResId: Int, val flagCode: String)
 
     companion object {
-        private const val PREFS_NAME = "TeaBoardPrefs"
         private const val KEY_LANGUAGE_SELECTED = "language_selected"
 
         // Animation constants
@@ -69,16 +64,7 @@ class LanguageSelectionActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_language_selection)
 
-        analyticsService = AnalyticsService.getInstance(this)
-
-        // Log screen view
-        analyticsService.logScreenView("Language Selection", "LanguageSelectionActivity")
-
-        // Configure white status bar with dark icons
-        window.statusBarColor = android.graphics.Color.WHITE
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.M) {
-            window.decorView.systemUiVisibility = android.view.View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
-        }
+        fitSystemBars()
 
         // Prevent back navigation - user must select a language
         onBackPressedDispatcher.addCallback(this, object : OnBackPressedCallback(true) {
@@ -141,7 +127,6 @@ class LanguageSelectionActivity : AppCompatActivity() {
             popMediaPlayer = MediaPlayer()
             val afd = assets.openFd("sounds/pop.mp3")
             popMediaPlayer?.setDataSource(afd.fileDescriptor, afd.startOffset, afd.length)
-            popMediaPlayer?.setAudioStreamType(AudioManager.STREAM_MUSIC)
             popMediaPlayer?.prepare()
             afd.close()
         } catch (e: Exception) {
@@ -223,19 +208,15 @@ class LanguageSelectionActivity : AppCompatActivity() {
                 }, position * CARD_ANIMATION_DELAY_MS)
 
                 // Load flag image from assets
-                val flagPath = "file:///android_asset/images/flags/${language.flagCode}.png"
-
-                Glide.with(itemView.context)
-                    .load(flagPath)
-                    .into(imgFlag)
+                Images.loadAsset(itemView.context, "images/flags/${language.flagCode}.png", imgFlag)
 
                 // Update card appearance based on selection
                 if (selectedPosition == position) {
-                    card.strokeColor = resources.getColor(R.color.md_theme_primary, null)
-                    card.strokeWidth = 8
+                    card.setCardBackgroundColor(getColor(R.color.sprout))
+                    card.strokeColor = getColor(R.color.calm)
                 } else {
-                    card.strokeColor = resources.getColor(android.R.color.darker_gray, null)
-                    card.strokeWidth = 4
+                    card.setCardBackgroundColor(getColor(R.color.card))
+                    card.strokeColor = getColor(R.color.ink)
                 }
 
                 card.setOnClickListener {
@@ -253,8 +234,6 @@ class LanguageSelectionActivity : AppCompatActivity() {
                     // Update title to show in selected language immediately
                     LocaleHelper.saveLanguage(itemView.context, language.code)
 
-                    // Log language selection analytics
-                    analyticsService.logLanguageSelected(language.code)
 
                     // Recreate the context with new locale and update title
                     val newContext = LocaleHelper.applyLanguage(itemView.context)

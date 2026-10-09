@@ -5,54 +5,24 @@
 
     <!-- Main Screen -->
     <string name="button_1">ボタン1</string>
-    <string name="button_2">ボタン2</string>
-    <string name="button_3">ボタン3</string>
-    <string name="button_4">ボタン4</string>
-    <string name="button_5">ボタン5</string>
-    <string name="button_6">ボタン6</string>
-    <string name="edit_mode">編集</string>
-    <string name="use_mode">使用</string>
     <string name="settings">設定</string>
-    <string name="logout">ログアウト</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">設定</string>
-    <string name="sync_section_title">同期</string>
-    <string name="sync_section_description">設定をGoogleドライブに保存</string>
-    <string name="enable_sync">同期を有効にする</string>
-    <string name="sync_status_disabled">無効 - ローカルストレージのみ</string>
-    <string name="sync_status_enabled">有効 - Googleドライブと同期中</string>
-    <string name="sync_status_logging_in">ログイン中...</string>
-    <string name="account_connected">接続されたアカウント</string>
-    <string name="sign_out">ログアウト</string>
-    <string name="sync_now">今すぐ同期</string>
     <string name="close">閉じる</string>
-    <string name="info_title">ℹ️ 情報</string>
-    <string name="info_description">• 同期なし：データはこのデバイスにのみ保存されます\n• 同期あり：データはGoogleドライブに保存され、デバイス間で同期されます\n• コスト：無料 - 無料のドライブスペースを使用します</string>
 
     <!-- Settings Messages -->
-    <string name="sync_enabled">同期が有効になりました</string>
-    <string name="sync_disabled">同期が無効になりました。データはローカルにのみ保存されます</string>
-    <string name="syncing">設定を同期中...</string>
-    <string name="sync_complete">同期完了</string>
-    <string name="sync_error">同期エラー：%1$s</string>
-    <string name="sign_in_error">ログインエラー：%1$s</string>
-    <string name="connected_with">%1$sで接続されました</string>
-    <string name="session_closed">セッションが閉じられました</string>
 
     <!-- Configure Button Screen -->
-    <string name="configure_button">ボタンを設定</string>
-    <string name="button_image">ボタン画像</string>
     <string name="take_photo">写真を撮る</string>
     <string name="select_image">画像を選択</string>
     <string name="button_label">ボタンラベル</string>
-    <string name="label_hint">例：水、食べ物、トイレ...</string>
-    <string name="button_sound">ボタン音</string>
+    <string name="label_hint">例：水、食べ物、トイレ…</string>
     <string name="no_audio">音声が録音されていません</string>
     <string name="record">録音</string>
     <string name="stop">停止</string>
     <string name="play_audio">音声を再生</string>
-    <string name="uploading_files">ファイルをアップロード中...</string>
+    <string name="uploading_files">ファイルをアップロード中…</string>
     <string name="cancel">キャンセル</string>
     <string name="save">保存</string>
 
@@ -65,27 +35,18 @@
 
     <!-- Main Screen Messages -->
     <string name="loading_configs_error">設定の読み込みエラー：%1$s</string>
-    <string name="sign_out_title">ログアウト</string>
-    <string name="sign_out_message">本当にログアウトしますか？</string>
-    <string name="yes">はい</string>
-    <string name="no">いいえ</string>
-    <string name="welcome_user">ようこそ %1$s</string>
-    <string name="auth_failed">認証に失敗しました</string>
 
     <!-- General -->
-    <string name="error_initializing_drive">ドライブの初期化エラー：%1$s</string>
     <string name="image_preview">画像プレビュー</string>
 
     <!-- MainActivity Messages -->
     <string name="edit_mode_activated">編集モードが有効になりました。ボタンをタップして設定してください。</string>
     <string name="use_mode_activated">使用モードが有効になりました</string>
     <string name="config_saved_short">設定が保存されました</string>
-    <string name="error_loading_image">ボタン %1$d の画像読み込みエラー</string>
     <string name="configure_first">最初にこのボタンを設定してください（長押し）</string>
     <string name="error_playing_audio">音声再生エラー：%1$s</string>
 
     <!-- ConfigureButtonActivity Messages -->
-    <string name="permissions_needed">すべての機能を使用するには権限が必要です</string>
     <string name="error_copying_image">画像のコピーエラー：%1$s</string>
     <string name="audio_permission_needed">音声録音の権限が必要です</string>
     <string name="recording_started">録音を開始しました</string>
@@ -93,4 +54,55 @@
     <string name="recording_completed">録音が完了しました</string>
     <string name="error_stopping_recording">録音停止エラー</string>
     <string name="playback_completed">再生が完了しました</string>
+    <string name="backup_section_title">バックアップ</string>
+    <string name="export_data">データをエクスポート</string>
+    <string name="import_data">データをインポート</string>
+    <string name="export_done">バックアップを保存しました</string>
+    <string name="import_done">データをインポートしました</string>
+    <string name="backup_error">バックアップエラー: %1$s</string>
+    <string name="import_confirm">インポートすると現在のボタンはすべて置き換えられます。続けますか？</string>
+    <string name="welcome_subtitle"></string>
+    <string name="welcome_title">Noneへようこそ</string>
+    <string name="continue_button">続ける</string>
+    <string name="add_button">ボタンを追加</string>
+    <string name="delete_button">ボタンを削除</string>
+    <string name="delete_confirmation">このボタンを削除しますか？画像と音声は失われます。</string>
+    <string name="max_buttons_reached">ボタンは最大12個です。追加する前に1つ削除してください。</string>
+    <string name="audio_file_not_exist">音声ファイルがありません</string>
+    <string name="audio_file_empty">音声ファイルが空です</string>
+    <string name="audio_file_empty_rerecord">音声ファイルが空です。もう一度録音してください。</string>
+    <string name="image_file_not_exist">画像ファイルがありません</string>
+    <string name="edit_mode_section">編集モード</string>
+    <string name="activate_edit_mode">編集モードをオンにする</string>
+    <string name="language_section_title">言語</string>
+    <string name="default_button_juice">ジュース</string>
+    <string name="default_button_food">くだもの</string>
+    <string name="default_button_diaper">おむつ</string>
+    <string name="default_button_walk">さんぽ</string>
+    <string name="default_button_snack">クッキー</string>
+    <string name="default_button_school">がっこう</string>
+    <string name="lang_system">システムの設定</string>
+    <string name="lang_en">英語</string>
+    <string name="lang_es">スペイン語</string>
+    <string name="lang_pt">ポルトガル語</string>
+    <string name="lang_fr">フランス語</string>
+    <string name="lang_de">ドイツ語</string>
+    <string name="done">完了</string>
+    <string name="confirm_configuration_title">この設定を保存しますか？</string>
+    <string name="confirm_configuration_subtitle">保存する前に内容を確認してください</string>
+    <string name="preview_play_audio">▶ 音声を聞く</string>
+    <string name="edit_more">編集を続ける</string>
+    <string name="confirm_save">✓ 確認して保存</string>
+    <string name="label_too_long">ラベルが長すぎます（最大%1$d文字）</string>
+    <string name="label_too_short">ラベルが短すぎます</string>
+    <string name="image_file_empty">画像ファイルが空です</string>
+    <string name="file_too_large">ファイルが大きすぎます（最大%1$d MB）</string>
+    <string name="button_deleted">ボタンを削除しました</string>
+    <string name="delete_error">削除エラー: %1$s</string>
+    <plurals name="taps_to_settings">
+        <item quantity="other">あと%1$d回タップすると設定が開きます</item>
+    </plurals>
+    <string name="configure_title">ボタンを設定</string>
+    <string name="section_image">画像</string>
+    <string name="section_sound">音声</string>
 </resources>

@@ -5,54 +5,24 @@
 
     <!-- Main Screen -->
     <string name="button_1">زر 1</string>
-    <string name="button_2">زر 2</string>
-    <string name="button_3">زر 3</string>
-    <string name="button_4">زر 4</string>
-    <string name="button_5">زر 5</string>
-    <string name="button_6">زر 6</string>
-    <string name="edit_mode">تحرير</string>
-    <string name="use_mode">استخدام</string>
     <string name="settings">الإعدادات</string>
-    <string name="logout">تسجيل الخروج</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">الإعدادات</string>
-    <string name="sync_section_title">المزامنة</string>
-    <string name="sync_section_description">احفظ إعداداتك على Google Drive</string>
-    <string name="enable_sync">تمكين المزامنة</string>
-    <string name="sync_status_disabled">معطل - التخزين المحلي فقط</string>
-    <string name="sync_status_enabled">مفعل - المزامنة مع Google Drive</string>
-    <string name="sync_status_logging_in">جاري تسجيل الدخول...</string>
-    <string name="account_connected">الحساب المتصل</string>
-    <string name="sign_out">تسجيل الخروج</string>
-    <string name="sync_now">مزامنة الآن</string>
     <string name="close">إغلاق</string>
-    <string name="info_title">ℹ️ معلومات</string>
-    <string name="info_description">• بدون مزامنة: يتم حفظ البيانات على هذا الجهاز فقط\n• مع المزامنة: يتم حفظ البيانات على Google Drive ومزامنتها بين الأجهزة\n• التكلفة: $0 - يستخدم مساحة Drive المجانية</string>
 
     <!-- Settings Messages -->
-    <string name="sync_enabled">تم تمكين المزامنة</string>
-    <string name="sync_disabled">تم تعطيل المزامنة. سيتم حفظ البيانات محليًا فقط</string>
-    <string name="syncing">جاري مزامنة الإعدادات...</string>
-    <string name="sync_complete">اكتملت المزامنة</string>
-    <string name="sync_error">خطأ في المزامنة: %1$s</string>
-    <string name="sign_in_error">خطأ في تسجيل الدخول: %1$s</string>
-    <string name="connected_with">متصل بـ %1$s</string>
-    <string name="session_closed">تم إغلاق الجلسة</string>
 
     <!-- Configure Button Screen -->
-    <string name="configure_button">تكوين الزر</string>
-    <string name="button_image">صورة الزر</string>
     <string name="take_photo">التقط صورة</string>
     <string name="select_image">اختر صورة</string>
     <string name="button_label">تسمية الزر</string>
-    <string name="label_hint">مثال: ماء، طعام، حمام...</string>
-    <string name="button_sound">صوت الزر</string>
+    <string name="label_hint">مثال: ماء، طعام، حمام…</string>
     <string name="no_audio">لم يتم تسجيل صوت</string>
     <string name="record">تسجيل</string>
     <string name="stop">إيقاف</string>
     <string name="play_audio">تشغيل الصوت</string>
-    <string name="uploading_files">جاري رفع الملفات...</string>
+    <string name="uploading_files">جاري رفع الملفات…</string>
     <string name="cancel">إلغاء</string>
     <string name="save">حفظ</string>
 
@@ -65,27 +35,18 @@
 
     <!-- Main Screen Messages -->
     <string name="loading_configs_error">خطأ في تحميل الإعدادات: %1$s</string>
-    <string name="sign_out_title">تسجيل الخروج</string>
-    <string name="sign_out_message">هل أنت متأكد من أنك تريد تسجيل الخروج؟</string>
-    <string name="yes">نعم</string>
-    <string name="no">لا</string>
-    <string name="welcome_user">مرحباً %1$s</string>
-    <string name="auth_failed">فشلت المصادقة</string>
 
     <!-- General -->
-    <string name="error_initializing_drive">خطأ في تهيئة Drive: %1$s</string>
     <string name="image_preview">معاينة الصورة</string>
 
     <!-- MainActivity Messages -->
     <string name="edit_mode_activated">تم تنشيط وضع التحرير. انقر على زر لتكوينه.</string>
     <string name="use_mode_activated">تم تنشيط وضع الاستخدام</string>
     <string name="config_saved_short">تم حفظ الإعدادات</string>
-    <string name="error_loading_image">خطأ في تحميل صورة الزر %1$d</string>
     <string name="configure_first">قم بتكوين هذا الزر أولاً (اضغط مطولاً)</string>
     <string name="error_playing_audio">خطأ في تشغيل الصوت: %1$s</string>
 
     <!-- ConfigureButtonActivity Messages -->
-    <string name="permissions_needed">الأذونات مطلوبة لاستخدام جميع الميزات</string>
     <string name="error_copying_image">خطأ في نسخ الصورة: %1$s</string>
     <string name="audio_permission_needed">مطلوب إذن تسجيل الصوت</string>
     <string name="recording_started">بدأ التسجيل</string>
@@ -93,4 +54,60 @@
     <string name="recording_completed">اكتمل التسجيل</string>
     <string name="error_stopping_recording">خطأ في إيقاف التسجيل</string>
     <string name="playback_completed">اكتمل التشغيل</string>
+    <string name="backup_section_title">نسخ احتياطي</string>
+    <string name="export_data">تصدير البيانات</string>
+    <string name="import_data">استيراد البيانات</string>
+    <string name="export_done">تم حفظ النسخة الاحتياطية</string>
+    <string name="import_done">تم استيراد البيانات</string>
+    <string name="backup_error">خطأ في النسخ الاحتياطي: %1$s</string>
+    <string name="import_confirm">سيؤدي الاستيراد إلى استبدال جميع الأزرار الحالية. هل تريد المتابعة؟</string>
+    <string name="welcome_subtitle"></string>
+    <string name="welcome_title">مرحبًا بك في None</string>
+    <string name="continue_button">متابعة</string>
+    <string name="add_button">إضافة زر</string>
+    <string name="delete_button">حذف الزر</string>
+    <string name="delete_confirmation">هل تريد حذف هذا الزر؟ ستفقد الصورة والصوت المرتبطين به.</string>
+    <string name="max_buttons_reached">وصلت إلى الحد الأقصى وهو 12 زرًا. احذف زرًا قبل إضافة المزيد.</string>
+    <string name="audio_file_not_exist">ملف الصوت غير موجود</string>
+    <string name="audio_file_empty">ملف الصوت فارغ</string>
+    <string name="audio_file_empty_rerecord">ملف الصوت فارغ. يرجى التسجيل مرة أخرى.</string>
+    <string name="image_file_not_exist">ملف الصورة غير موجود</string>
+    <string name="edit_mode_section">وضع التعديل</string>
+    <string name="activate_edit_mode">تفعيل وضع التعديل</string>
+    <string name="language_section_title">اللغة</string>
+    <string name="default_button_juice">عصير</string>
+    <string name="default_button_food">فواكه</string>
+    <string name="default_button_diaper">حفاض</string>
+    <string name="default_button_walk">الخروج في نزهة</string>
+    <string name="default_button_snack">بسكويت</string>
+    <string name="default_button_school">المدرسة</string>
+    <string name="lang_system">لغة النظام</string>
+    <string name="lang_en">الإنجليزية</string>
+    <string name="lang_es">الإسبانية</string>
+    <string name="lang_pt">البرتغالية</string>
+    <string name="lang_fr">الفرنسية</string>
+    <string name="lang_de">الألمانية</string>
+    <string name="done">تم</string>
+    <string name="confirm_configuration_title">هل تريد حفظ هذا الإعداد؟</string>
+    <string name="confirm_configuration_subtitle">تأكد من أن كل شيء صحيح قبل الحفظ</string>
+    <string name="preview_play_audio">▶ تشغيل الصوت</string>
+    <string name="edit_more">متابعة التعديل</string>
+    <string name="confirm_save">✓ تأكيد وحفظ</string>
+    <string name="label_too_long">التسمية طويلة جدًا (الحد الأقصى %1$d حرفًا)</string>
+    <string name="label_too_short">التسمية قصيرة جدًا</string>
+    <string name="image_file_empty">ملف الصورة فارغ</string>
+    <string name="file_too_large">الملف كبير جدًا (الحد الأقصى %1$d ميغابايت)</string>
+    <string name="button_deleted">تم حذف الزر</string>
+    <string name="delete_error">خطأ في الحذف: %1$s</string>
+    <plurals name="taps_to_settings">
+        <item quantity="zero">اضغط %1$d مرة أخرى لفتح الإعدادات</item>
+        <item quantity="one">اضغط %1$d مرة أخرى لفتح الإعدادات</item>
+        <item quantity="two">اضغط مرتين أخريين لفتح الإعدادات</item>
+        <item quantity="few">اضغط %1$d مرات أخرى لفتح الإعدادات</item>
+        <item quantity="many">اضغط %1$d مرة أخرى لفتح الإعدادات</item>
+        <item quantity="other">اضغط %1$d مرة أخرى لفتح الإعدادات</item>
+    </plurals>
+    <string name="configure_title">إعداد الزر</string>
+    <string name="section_image">الصورة</string>
+    <string name="section_sound">الصوت</string>
 </resources>

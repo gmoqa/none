@@ -11,6 +11,7 @@ import android.provider.MediaStore
 import android.text.Editable
 import android.text.TextWatcher
 import android.util.Log
+import androidx.core.graphics.toColorInt
 import android.view.View
 import android.widget.Button
 import android.widget.EditText
@@ -18,6 +19,7 @@ import android.widget.ImageView
 import android.widget.LinearLayout
 import android.widget.TextView
 import android.widget.Toast
+import androidx.activity.result.PickVisualMediaRequest
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
@@ -30,13 +32,12 @@ import org.none.android.audio.AudioPlayer
 import org.none.android.audio.AudioRecorder
 import org.none.android.audio.AndroidAudioPlayer
 import org.none.android.audio.AndroidAudioRecorder
-import org.none.android.storage.StorageService
-import org.none.android.services.StorageServiceFactory
-import org.none.android.services.AnalyticsService
+import org.none.android.storage.FileProvider as StorageFiles
+import org.none.android.storage.ILocalStorage
+import org.none.android.storage.LocalStorageImpl
 import org.none.android.utils.toPlatformFile
 import org.none.android.utils.toFile
 import org.none.android.constants.ValidationConstants
-import org.none.android.constants.PreferencesKeys
 import kotlinx.coroutines.launch
 import java.io.File
 
@@ -56,17 +57,26 @@ class ConfigureButtonActivity : AppCompatActivity() {
 
     private lateinit var audioRecorder: AudioRecorder
     private lateinit var audioPlayer: AudioPlayer
-    private lateinit var storageService: StorageService
-    private lateinit var analyticsService: AnalyticsService
+    private lateinit var storage: ILocalStorage
 
     private var buttonId: Int = 0
     private var currentAudioFile: File? = null
     private var currentImageFile: File? = null
     private var currentPhotoUri: Uri? = null
+    private var existing: ButtonConfig? = null // the saved config when editing a button, null for a new one
 
     companion object {
         const val EXTRA_BUTTON_ID = "button_id"
         const val RESULT_CONFIGURED = 100
+
+        // Soft pastels, as in Shusher and on the website, so the pictures stand out.
+        // The first six match the default buttons (DefaultButtonsHelper).
+        private val PASTELS = listOf(
+            "#D3ECFA", "#E3F5CF", "#E8E4F0", "#E9F1DC", "#FCE3D6", "#DCE8F4",
+            "#FFD6E0", "#FFE9A8", "#CDEFD9", "#FFE3C2", "#F3D9F2", "#D9E4F5"
+        )
+
+        private fun colorFor(buttonId: Int) = PASTELS[(buttonId - 1).mod(PASTELS.size)]
     }
 
     /**
@@ -75,8 +85,8 @@ class ConfigureButtonActivity : AppCompatActivity() {
     private fun validateLabel(label: String): ValidationResult {
         return when {
             label.isBlank() -> ValidationResult.Error(getString(R.string.enter_label))
-            label.length > ValidationConstants.Label.MAX_LENGTH -> ValidationResult.Error("Label is too long (max ${ValidationConstants.Label.MAX_LENGTH} characters)")
-            label.length < ValidationConstants.Label.MIN_LENGTH -> ValidationResult.Error("Label is too short")
+            label.length > ValidationConstants.Label.MAX_LENGTH -> ValidationResult.Error(getString(R.string.label_too_long, ValidationConstants.Label.MAX_LENGTH))
+            label.length < ValidationConstants.Label.MIN_LENGTH -> ValidationResult.Error(getString(R.string.label_too_short))
             else -> ValidationResult.Success
         }
     }
@@ -88,8 +98,8 @@ class ConfigureButtonActivity : AppCompatActivity() {
         return when {
             file == null -> ValidationResult.Error(getString(R.string.select_image_prompt))
             !file.exists() -> ValidationResult.Error(getString(R.string.image_file_not_exist))
-            file.length() == 0L -> ValidationResult.Error("Image file is empty")
-            file.length() > ValidationConstants.Image.MAX_SIZE_BYTES -> ValidationResult.Error("Image is too large (max ${ValidationConstants.Image.MAX_SIZE_BYTES / 1024 / 1024}MB)")
+            file.length() == 0L -> ValidationResult.Error(getString(R.string.image_file_empty))
+            file.length() > ValidationConstants.Image.MAX_SIZE_BYTES -> ValidationResult.Error(getString(R.string.file_too_large, ValidationConstants.Image.MAX_SIZE_BYTES / 1024 / 1024))
             else -> ValidationResult.Success
         }
     }
@@ -102,7 +112,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
             file == null -> ValidationResult.Error(getString(R.string.record_sound_prompt))
             !file.exists() -> ValidationResult.Error(getString(R.string.audio_file_not_exist))
             file.length() < ValidationConstants.Audio.MIN_DURATION_MS -> ValidationResult.Error(getString(R.string.audio_file_empty_rerecord))
-            file.length() > ValidationConstants.Audio.MAX_SIZE_BYTES -> ValidationResult.Error("Audio is too large (max ${ValidationConstants.Audio.MAX_SIZE_BYTES / 1024 / 1024}MB)")
+            file.length() > ValidationConstants.Audio.MAX_SIZE_BYTES -> ValidationResult.Error(getString(R.string.file_too_large, ValidationConstants.Audio.MAX_SIZE_BYTES / 1024 / 1024))
             else -> ValidationResult.Success
         }
     }
@@ -116,12 +126,13 @@ class ConfigureButtonActivity : AppCompatActivity() {
     }
 
     // Activity Result Launchers
-    private val requestPermissionsLauncher = registerForActivityResult(
-        ActivityResultContracts.RequestMultiplePermissions()
-    ) { permissions ->
-        val allGranted = permissions.entries.all { it.value }
-        if (!allGranted) {
-            Toast.makeText(this, getString(R.string.permissions_needed), Toast.LENGTH_LONG).show()
+    private val recordPermissionLauncher = registerForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { granted ->
+        if (granted) {
+            startRecording()
+        } else {
+            Toast.makeText(this, getString(R.string.audio_permission_needed), Toast.LENGTH_SHORT).show()
         }
     }
 
@@ -129,15 +140,15 @@ class ConfigureButtonActivity : AppCompatActivity() {
         ActivityResultContracts.TakePicture()
     ) { success ->
         if (success && currentPhotoUri != null) {
-            // Mostrar la imagen tomada en el preview
-            imagePreview.setImageURI(currentPhotoUri)
+            currentImageFile?.let {
+                Images.normalize(it)
+                showImage(it)
+            }
             // currentImageFile ya fue asignado en takePhoto(), no necesitamos reasignarlo
             if (BuildConfig.DEBUG) {
                 Log.d("ConfigureButton", "Foto tomada exitosamente")
             }
 
-            // Log image captured analytics
-            analyticsService.logImageCaptured(buttonId, "camera")
         } else {
             if (BuildConfig.DEBUG) {
                 Log.w("ConfigureButton", "Error al tomar foto o cancelado")
@@ -148,15 +159,12 @@ class ConfigureButtonActivity : AppCompatActivity() {
     }
 
     private val selectImageLauncher = registerForActivityResult(
-        ActivityResultContracts.GetContent()
+        ActivityResultContracts.PickVisualMedia()
     ) { uri: Uri? ->
         uri?.let {
-            imagePreview.setImageURI(it)
-            // Copiar imagen a directorio local
             copyImageToLocal(it)
+            currentImageFile?.let { file -> showImage(file) }
 
-            // Log image captured analytics
-            analyticsService.logImageCaptured(buttonId, "gallery")
         }
     }
 
@@ -167,13 +175,44 @@ class ConfigureButtonActivity : AppCompatActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.dialog_configure_button)
+        fitSystemBars()
 
         buttonId = intent.getIntExtra(EXTRA_BUTTON_ID, 0)
 
         initializeViews()
         initializeServices()
         setupListeners()
-        checkPermissions()
+        loadExisting()
+    }
+
+    /** Shows [file] in the preview like the board does: example drawings whole, photos filling the tile. */
+    private fun showImage(file: File) {
+        val isExample = !file.name.contains(Regex("_\\d{13,}"))
+        imagePreview.scaleType = if (isExample) ImageView.ScaleType.FIT_CENTER else ImageView.ScaleType.CENTER_CROP
+        val pad = if (isExample) (16 * resources.displayMetrics.density).toInt() else 0
+        imagePreview.setPadding(pad, pad, pad, pad)
+        imagePreview.setImageBitmap(Images.decode(file))
+    }
+
+    /** Fills the screen with the button's saved label, picture, sound and color, so editing starts from them. */
+    private fun loadExisting() {
+        lifecycleScope.launch {
+            val config = storage.getButtonConfig(buttonId)
+            existing = config
+            findViewById<View>(R.id.previewCardContent).background.mutate()
+                .setTint((config?.backgroundColor ?: colorFor(buttonId)).toColorInt())
+            if (config == null) return@launch
+            etButtonLabel.setText(config.label)
+            File(config.imagePath).takeIf { config.imagePath.isNotEmpty() && it.exists() }?.let {
+                currentImageFile = it
+                showImage(it)
+            }
+            File(config.audioPath).takeIf { config.audioPath.isNotEmpty() && it.exists() }?.let {
+                currentAudioFile = it
+                btnPlayAudio.visibility = View.VISIBLE
+                btnPlayAudio.isEnabled = true
+            }
+        }
     }
 
     private fun initializeViews() {
@@ -196,25 +235,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
     private fun initializeServices() {
         audioRecorder = AndroidAudioRecorder(this)
         audioPlayer = AndroidAudioPlayer(this)
-        storageService = StorageServiceFactory.create(this)
-        analyticsService = AnalyticsService.getInstance(this)
-
-        // Log screen view
-        analyticsService.logScreenView("Configure Button", "ConfigureButtonActivity")
-
-        // Initialize Drive service only if sync is enabled
-        val syncEnabled = getSharedPreferences("TeaBoardPrefs", MODE_PRIVATE)
-            .getBoolean(PreferencesKeys.Sync.SYNC_ENABLED, PreferencesKeys.Defaults.SYNC_ENABLED)
-
-        if (syncEnabled) {
-            lifecycleScope.launch {
-                try {
-                    storageService.initialize()
-                } catch (e: Exception) {
-                    Toast.makeText(this@ConfigureButtonActivity, getString(R.string.error_initializing_drive, e.message), Toast.LENGTH_SHORT).show()
-                }
-            }
-        }
+        storage = LocalStorageImpl(this, StorageFiles(this))
     }
 
     private fun setupListeners() {
@@ -223,7 +244,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
         }
 
         btnSelectImage.setOnClickListener {
-            selectImageLauncher.launch("image/*")
+            selectImageLauncher.launch(PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly))
         }
 
         btnRecordAudio.setOnClickListener {
@@ -251,41 +272,11 @@ class ConfigureButtonActivity : AppCompatActivity() {
             override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
 
             override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {
-                previewLabel.text = s?.toString()?.takeIf { it.isNotEmpty() } ?: getString(R.string.button_1)
+                previewLabel.text = s?.toString().orEmpty()
             }
 
             override fun afterTextChanged(s: Editable?) {}
         })
-    }
-
-    private fun checkPermissions() {
-        val permissions = mutableListOf<String>()
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
-            != PackageManager.PERMISSION_GRANTED) {
-            permissions.add(Manifest.permission.RECORD_AUDIO)
-        }
-
-        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA)
-            != PackageManager.PERMISSION_GRANTED) {
-            permissions.add(Manifest.permission.CAMERA)
-        }
-
-        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.TIRAMISU) {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_MEDIA_IMAGES)
-                != PackageManager.PERMISSION_GRANTED) {
-                permissions.add(Manifest.permission.READ_MEDIA_IMAGES)
-            }
-        } else {
-            if (ContextCompat.checkSelfPermission(this, Manifest.permission.READ_EXTERNAL_STORAGE)
-                != PackageManager.PERMISSION_GRANTED) {
-                permissions.add(Manifest.permission.READ_EXTERNAL_STORAGE)
-            }
-        }
-
-        if (permissions.isNotEmpty()) {
-            requestPermissionsLauncher.launch(permissions.toTypedArray())
-        }
     }
 
     private fun takePhoto() {
@@ -318,6 +309,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
                     input.copyTo(output)
                 }
             }
+            Images.normalize(imageFile)
             currentImageFile = imageFile
         } catch (e: Exception) {
             Toast.makeText(this, getString(R.string.error_copying_image, e.message), Toast.LENGTH_SHORT).show()
@@ -327,7 +319,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
     private fun startRecording() {
         if (ContextCompat.checkSelfPermission(this, Manifest.permission.RECORD_AUDIO)
             != PackageManager.PERMISSION_GRANTED) {
-            Toast.makeText(this, getString(R.string.audio_permission_needed), Toast.LENGTH_SHORT).show()
+            recordPermissionLauncher.launch(Manifest.permission.RECORD_AUDIO)
             return
         }
 
@@ -358,9 +350,6 @@ class ConfigureButtonActivity : AppCompatActivity() {
                             btnPlayAudio.isEnabled = true
                             Toast.makeText(this@ConfigureButtonActivity, getString(R.string.recording_completed), Toast.LENGTH_SHORT).show()
 
-                            // Log audio recording analytics
-                            val durationSeconds = (trimmedFile.length() / 1000).toInt() // Approximate duration
-                            analyticsService.logAudioRecorded(buttonId, durationSeconds)
                         } else {
                             Toast.makeText(this@ConfigureButtonActivity, getString(R.string.error_stopping_recording), Toast.LENGTH_SHORT).show()
                         }
@@ -378,9 +367,6 @@ class ConfigureButtonActivity : AppCompatActivity() {
                         btnPlayAudio.isEnabled = true
                         Toast.makeText(this@ConfigureButtonActivity, getString(R.string.recording_completed), Toast.LENGTH_SHORT).show()
 
-                        // Log audio recording analytics
-                        val durationSeconds = (audioFile.length() / 1000).toInt() // Approximate duration
-                        analyticsService.logAudioRecorded(buttonId, durationSeconds)
                     }
                 }
             }
@@ -480,9 +466,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
         tvPreviewLabel.text = label
 
         currentImageFile?.let { imageFile ->
-            com.bumptech.glide.Glide.with(this)
-                .load(imageFile)
-                .into(imgPreview)
+            imgPreview.setImageBitmap(Images.decode(imageFile))
         }
 
         // Audio preview button
@@ -520,24 +504,21 @@ class ConfigureButtonActivity : AppCompatActivity() {
                     Log.d("ConfigureButton", "Starting save operation for button $buttonId")
                 }
 
-                // Subir archivos a Google Drive
-                val driveImageId = currentImageFile?.let { storageService.uploadImage(buttonId, it.toPlatformFile()) } ?: ""
-                val driveAudioId = currentAudioFile?.let { storageService.uploadAudio(buttonId, it.toPlatformFile()) } ?: ""
-
                 // Crear configuración del botón
-                val config = ButtonConfig(
-                    buttonId = buttonId,
+                // Editing keeps the button's color; a new button gets the next pastel.
+                val config = (existing ?: ButtonConfig(buttonId = buttonId, backgroundColor = colorFor(buttonId))).copy(
                     label = label,
-                    imageUrl = "", // No longer used
-                    audioUrl = "", // No longer used
                     imagePath = currentImageFile?.absolutePath ?: "",
-                    audioPath = currentAudioFile?.absolutePath ?: "",
-                    driveImageId = driveImageId,
-                    driveAudioId = driveAudioId
+                    audioPath = currentAudioFile?.absolutePath ?: ""
                 )
 
-                // Guardar configuración en Google Drive
-                storageService.saveButtonConfig(config)
+                // Drop media files the previous config used and the new one no longer does
+                storage.getButtonConfig(buttonId)?.let { old ->
+                    listOf(old.imagePath, old.audioPath)
+                        .filter { it.isNotEmpty() && it != config.imagePath && it != config.audioPath }
+                        .forEach { File(it).delete() }
+                }
+                storage.saveButtonConfig(config)
 
                 if (BuildConfig.DEBUG) {
                     Log.d("ConfigureButton", "Configuration saved successfully")
@@ -546,12 +527,6 @@ class ConfigureButtonActivity : AppCompatActivity() {
                 runOnUiThread {
                     Toast.makeText(this@ConfigureButtonActivity, getString(R.string.config_saved), Toast.LENGTH_SHORT).show()
 
-                    // Log button configuration analytics
-                    analyticsService.logButtonConfigured(
-                        buttonId = buttonId,
-                        hasImage = currentImageFile != null,
-                        hasAudio = currentAudioFile != null
-                    )
 
                     setResult(RESULT_CONFIGURED)
                     finish()

@@ -1,4 +1,4 @@
-package com.example.teaboard.models
+package org.none.android.models
 
 import com.google.common.truth.Truth.assertThat
 import org.junit.Test
@@ -19,7 +19,7 @@ class ButtonConfigTest {
     fun `hasImage returns true when imagePath is not empty`() {
         val config = ButtonConfig(
             buttonId = 1,
-            imagePath = "/data/user/0/com.example.teaboard/files/images/button_1.jpg"
+            imagePath = "/data/user/0/org.none.android/files/images/button_1.jpg"
         )
 
         assertThat(config.hasImage()).isTrue()
@@ -50,7 +50,7 @@ class ButtonConfigTest {
     fun `hasAudio returns true when audioPath is not empty`() {
         val config = ButtonConfig(
             buttonId = 1,
-            audioPath = "/data/user/0/com.example.teaboard/files/audio/button_1.m4a"
+            audioPath = "/data/user/0/org.none.android/files/audio/button_1.m4a"
         )
 
         assertThat(config.hasAudio()).isTrue()
@@ -140,8 +140,8 @@ class ButtonConfigTest {
             label = "Cookie",
             imageUrl = "https://example.com/cookie.jpg",
             audioUrl = "https://example.com/cookie.m4a",
-            imagePath = "/data/user/0/com.example.teaboard/files/images/button_3_1234567890.jpg",
-            audioPath = "/data/user/0/com.example.teaboard/files/audio/button_3_1234567890.m4a",
+            imagePath = "/data/user/0/org.none.android/files/images/button_3_1234567890.jpg",
+            audioPath = "/data/user/0/org.none.android/files/audio/button_3_1234567890.m4a",
             driveImageId = "drive_image_123",
             driveAudioId = "drive_audio_456",
             backgroundColor = "#FF5722"

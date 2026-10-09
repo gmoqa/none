@@ -1,5 +1,10 @@
 <?xml version="1.0" encoding="utf-8"?>
-<shape xmlns:android="http://schemas.android.com/apk/res/android">
-    <solid android:color="#FFFFFF" />
-    <corners android:radius="28dp" />
-</shape>
+<!-- Dialog window: a white card with Shusher's thick ink outline. -->
+<inset xmlns:android="http://schemas.android.com/apk/res/android"
+    android:inset="16dp">
+    <shape android:shape="rectangle">
+        <solid android:color="@color/card" />
+        <stroke android:width="3dp" android:color="@color/ink" />
+        <corners android:radius="26dp" />
+    </shape>
+</inset>

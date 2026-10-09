@@ -43,7 +43,7 @@
                 android:layout_height="48dp"
                 android:layout_gravity="center"
                 android:visibility="gone"
-                android:indeterminateTint="#FFFFFF" />
+                android:indeterminateTint="@color/card" />
 
             <!-- Delete button (only visible in edit mode) -->
             <ImageView
@@ -52,9 +52,9 @@
                 android:layout_height="32dp"
                 android:layout_gravity="end|top"
                 android:layout_margin="8dp"
-                android:padding="4dp"
+                android:padding="6dp"
                 android:src="@android:drawable/ic_menu_close_clear_cancel"
-                android:background="@android:color/holo_red_dark"
+                android:background="@drawable/delete_badge"
                 android:contentDescription="@string/delete_button"
                 android:visibility="gone"
                 app:tint="@android:color/white" />
@@ -64,18 +64,17 @@
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_gravity="bottom"
-                android:background="#DD000000" />
+                android:background="@color/ink" />
 
             <!-- Button label -->
-            <Button
+            <TextView
                 android:id="@+id/btnLabel"
                 android:layout_width="match_parent"
                 android:layout_height="48dp"
                 android:layout_gravity="bottom"
                 android:text="@string/button_1"
-                android:textStyle="bold"
-                android:textColor="#FFFFFF"
-                android:background="@android:color/transparent"
+                android:fontFamily="@font/nunito_black"
+                android:textColor="@color/card"
                 android:gravity="center"
                 android:paddingStart="8dp"
                 android:paddingEnd="8dp"

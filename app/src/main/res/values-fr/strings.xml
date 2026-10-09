@@ -10,54 +10,24 @@
 
     <!-- Main Screen -->
     <string name="button_1">Bouton 1</string>
-    <string name="button_2">Bouton 2</string>
-    <string name="button_3">Bouton 3</string>
-    <string name="button_4">Bouton 4</string>
-    <string name="button_5">Bouton 5</string>
-    <string name="button_6">Bouton 6</string>
-    <string name="edit_mode">Modifier</string>
-    <string name="use_mode">Utiliser</string>
     <string name="settings">Paramètres</string>
-    <string name="logout">Déconnexion</string>
 
     <!-- Settings Screen -->
     <string name="settings_title">Paramètres</string>
-    <string name="sync_section_title">Synchronisation</string>
-    <string name="sync_section_description">Enregistrez vos paramètres sur Google Drive</string>
-    <string name="enable_sync">Activer la synchronisation</string>
-    <string name="sync_status_disabled">Désactivé - Stockage local uniquement</string>
-    <string name="sync_status_enabled">Activé - Synchronisation avec Google Drive</string>
-    <string name="sync_status_logging_in">Connexion en cours...</string>
-    <string name="account_connected">Compte connecté</string>
-    <string name="sign_out">Déconnexion</string>
-    <string name="sync_now">Synchroniser maintenant</string>
     <string name="close">Fermer</string>
-    <string name="info_title">ℹ️ Information</string>
-    <string name="info_description">• Sans synchronisation : Les données sont enregistrées uniquement sur cet appareil\n• Avec synchronisation : Les données sont enregistrées sur votre Google Drive et synchronisées entre les appareils\n• Coût : 0 € - utilise votre espace Drive gratuit</string>
 
     <!-- Settings Messages -->
-    <string name="sync_enabled">Synchronisation activée</string>
-    <string name="sync_disabled">Synchronisation désactivée. Les données seront enregistrées localement uniquement</string>
-    <string name="syncing">Synchronisation des paramètres...</string>
-    <string name="sync_complete">Synchronisation terminée</string>
-    <string name="sync_error">Erreur de synchronisation : %1$s</string>
-    <string name="sign_in_error">Erreur de connexion : %1$s</string>
-    <string name="connected_with">Connecté avec %1$s</string>
-    <string name="session_closed">Session fermée</string>
 
     <!-- Configure Button Screen -->
-    <string name="configure_button">Configurer le bouton</string>
-    <string name="button_image">Image du bouton</string>
     <string name="take_photo">Prendre une photo</string>
     <string name="select_image">Sélectionner une image</string>
     <string name="button_label">Étiquette du bouton</string>
-    <string name="label_hint">Ex: Eau, Nourriture, Toilettes...</string>
-    <string name="button_sound">Son du bouton</string>
+    <string name="label_hint">Ex: Eau, Nourriture, Toilettes…</string>
     <string name="no_audio">Aucun audio enregistré</string>
     <string name="record">Enregistrer</string>
     <string name="stop">Arrêter</string>
     <string name="play_audio">Lire l\'audio</string>
-    <string name="uploading_files">Téléchargement des fichiers...</string>
+    <string name="uploading_files">Téléchargement des fichiers…</string>
     <string name="cancel">Annuler</string>
     <string name="save">Enregistrer</string>
 
@@ -70,27 +40,18 @@
 
     <!-- Main Screen Messages -->
     <string name="loading_configs_error">Erreur de chargement des paramètres : %1$s</string>
-    <string name="sign_out_title">Déconnexion</string>
-    <string name="sign_out_message">Êtes-vous sûr de vouloir vous déconnecter ?</string>
-    <string name="yes">Oui</string>
-    <string name="no">Non</string>
-    <string name="welcome_user">Bienvenue %1$s</string>
-    <string name="auth_failed">Échec de l\'authentification</string>
 
     <!-- General -->
-    <string name="error_initializing_drive">Erreur d\'initialisation de Drive : %1$s</string>
     <string name="image_preview">Aperçu de l\'image</string>
 
     <!-- MainActivity Messages -->
     <string name="edit_mode_activated">Mode édition activé. Appuyez sur un bouton pour le configurer.</string>
     <string name="use_mode_activated">Mode utilisation activé</string>
     <string name="config_saved_short">Configuration enregistrée</string>
-    <string name="error_loading_image">Erreur de chargement de l\'image du bouton %1$d</string>
     <string name="configure_first">Configurez d\'abord ce bouton (appui long)</string>
     <string name="error_playing_audio">Erreur de lecture audio : %1$s</string>
 
     <!-- ConfigureButtonActivity Messages -->
-    <string name="permissions_needed">Les autorisations sont nécessaires pour utiliser toutes les fonctionnalités</string>
     <string name="error_copying_image">Erreur de copie de l\'image : %1$s</string>
     <string name="audio_permission_needed">L\'autorisation d\'enregistrement audio est nécessaire</string>
     <string name="recording_started">Enregistrement commencé</string>
@@ -98,4 +59,54 @@
     <string name="recording_completed">Enregistrement terminé</string>
     <string name="error_stopping_recording">Erreur d\'arrêt de l\'enregistrement</string>
     <string name="playback_completed">Lecture terminée</string>
+    <string name="backup_section_title">Sauvegarde</string>
+    <string name="export_data">Exporter les données</string>
+    <string name="import_data">Importer les données</string>
+    <string name="export_done">Sauvegarde enregistrée</string>
+    <string name="import_done">Données importées</string>
+    <string name="backup_error">Erreur de sauvegarde : %1$s</string>
+    <string name="import_confirm">L\'importation remplace tous les boutons actuels. Continuer ?</string>
+    <string name="add_button">Ajouter un bouton</string>
+    <string name="delete_button">Supprimer le bouton</string>
+    <string name="delete_confirmation">Supprimer ce bouton ? L\'image et l\'audio associés seront perdus.</string>
+    <string name="max_buttons_reached">Vous avez atteint le maximum de 12 boutons. Supprimez-en un avant d\'en ajouter.</string>
+    <string name="audio_file_not_exist">Le fichier audio n\'existe pas</string>
+    <string name="audio_file_empty">Le fichier audio est vide</string>
+    <string name="audio_file_empty_rerecord">Le fichier audio est vide. Veuillez réenregistrer.</string>
+    <string name="image_file_not_exist">Le fichier image n\'existe pas</string>
+    <string name="edit_mode_section">Mode édition</string>
+    <string name="activate_edit_mode">Activer le mode édition</string>
+    <string name="language_section_title">Langue</string>
+    <string name="default_button_juice">Jus</string>
+    <string name="default_button_food">Fruits</string>
+    <string name="default_button_diaper">Couche</string>
+    <string name="default_button_walk">Aller se promener</string>
+    <string name="default_button_snack">Biscuit</string>
+    <string name="default_button_school">École</string>
+    <string name="lang_system">Langue du système</string>
+    <string name="lang_en">Anglais</string>
+    <string name="lang_es">Espagnol</string>
+    <string name="lang_pt">Portugais</string>
+    <string name="lang_fr">Français</string>
+    <string name="lang_de">Allemand</string>
+    <string name="done">Terminé</string>
+    <string name="confirm_configuration_title">Enregistrer cette configuration ?</string>
+    <string name="confirm_configuration_subtitle">Vérifiez que tout est correct avant d\'enregistrer</string>
+    <string name="preview_play_audio">▶ Écouter l\'audio</string>
+    <string name="edit_more">Continuer à modifier</string>
+    <string name="confirm_save">✓ Confirmer et enregistrer</string>
+    <string name="label_too_long">Le libellé est trop long (max. %1$d caractères)</string>
+    <string name="label_too_short">Le libellé est trop court</string>
+    <string name="image_file_empty">Le fichier image est vide</string>
+    <string name="file_too_large">Le fichier est trop volumineux (max. %1$d Mo)</string>
+    <string name="button_deleted">Bouton supprimé</string>
+    <string name="delete_error">Erreur de suppression : %1$s</string>
+    <plurals name="taps_to_settings">
+        <item quantity="one">Touchez encore %1$d fois pour ouvrir les réglages</item>
+        <item quantity="other">Touchez encore %1$d fois pour ouvrir les réglages</item>
+        <item quantity="many">Touchez encore %1$d fois pour ouvrir les réglages</item>
+    </plurals>
+    <string name="configure_title">Configurer le bouton</string>
+    <string name="section_image">Image</string>
+    <string name="section_sound">Son</string>
 </resources>

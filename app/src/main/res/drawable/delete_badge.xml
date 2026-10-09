@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Round delete badge: Shusher's warm red with the ink outline. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/warm" />
+    <stroke android:width="2dp" android:color="@color/ink" />
+</shape>
