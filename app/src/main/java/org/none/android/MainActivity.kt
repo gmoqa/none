@@ -7,17 +7,23 @@ import android.graphics.Color
 import android.graphics.drawable.ColorDrawable
 import android.os.Bundle
 import android.view.HapticFeedbackConstants
+import android.view.Gravity
 import android.view.View
+import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.Button
+import android.widget.FrameLayout
 import android.widget.ImageView
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.app.AppCompatActivity
 import com.google.android.material.card.MaterialCardView
 import com.google.android.material.button.MaterialButton
+import androidx.core.view.isVisible
 import androidx.lifecycle.lifecycleScope
+import org.none.android.adapters.ButtonPageAdapter
 import org.none.android.models.ButtonConfig
 import org.none.android.audio.AudioPlayer
 import org.none.android.audio.AndroidAudioPlayer
@@ -37,14 +43,16 @@ class MainActivity : AppCompatActivity() {
 
     // ViewPager2 components for pagination
     private lateinit var viewPager: androidx.viewpager2.widget.ViewPager2
-    private lateinit var pagerAdapter: org.none.android.adapters.ButtonPageAdapter
+    private lateinit var pagerAdapter: ButtonPageAdapter
+    private lateinit var pageIndicator: LinearLayout
     private lateinit var fabAddButton: com.google.android.material.floatingactionbutton.FloatingActionButton
     private lateinit var fabSettingsHidden: com.google.android.material.floatingactionbutton.FloatingActionButton
     private lateinit var btnExitEditMode: MaterialButton
 
     private val configureLauncher = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
         if (result.resultCode == ConfigureButtonActivity.RESULT_CONFIGURED) {
-            loadButtonConfigurations()
+            // Show the page of the button just saved: a new one may land on a later page.
+            loadButtonConfigurations(result.data?.getIntExtra(ConfigureButtonActivity.EXTRA_BUTTON_ID, 0))
             Toast.makeText(this, getString(R.string.config_saved_short), Toast.LENGTH_SHORT).show()
         }
     }
@@ -142,8 +150,9 @@ class MainActivity : AppCompatActivity() {
         // Setup ViewPager2 with vertical orientation
         viewPager.orientation = androidx.viewpager2.widget.ViewPager2.ORIENTATION_VERTICAL
 
-        // Initialize pager adapter with empty list (6 buttons per page)
-        pagerAdapter = org.none.android.adapters.ButtonPageAdapter(
+        // Initialize pager adapter with empty list
+        pagerAdapter = ButtonPageAdapter(
+            buttonsPerPage = ButtonPageAdapter.buttonsPerPage(resources),
             allButtons = emptyList(),
             isEditMode = false,
             onButtonClick = { config ->
@@ -158,6 +167,10 @@ class MainActivity : AppCompatActivity() {
             }
         )
         viewPager.adapter = pagerAdapter
+        pageIndicator = findViewById(R.id.pageIndicator)
+        viewPager.registerOnPageChangeCallback(object : androidx.viewpager2.widget.ViewPager2.OnPageChangeCallback() {
+            override fun onPageSelected(position: Int) = updatePageIndicator()
+        })
 
         // Setup Exit Edit Mode button
         btnExitEditMode.setOnClickListener {
@@ -229,7 +242,35 @@ class MainActivity : AppCompatActivity() {
         )
     }
 
-    private fun loadButtonConfigurations() {
+    private fun updatePageIndicator() {
+        val count = pagerAdapter.itemCount
+        pageIndicator.isVisible = count > 1
+        if (pageIndicator.childCount != count) {
+            pageIndicator.removeAllViews()
+            repeat(count) { page ->
+                // 56x48dp touch target around a small dot
+                pageIndicator.addView(FrameLayout(this).apply {
+                    contentDescription = getString(R.string.page_n, page + 1, count)
+                    setOnClickListener { viewPager.currentItem = page }
+                    addView(View(this@MainActivity), FrameLayout.LayoutParams(0, 0, Gravity.CENTER))
+                }, LinearLayout.LayoutParams(ViewGroup.LayoutParams.MATCH_PARENT, 48f.dpToPx().toInt()))
+            }
+        }
+        val dp = resources.displayMetrics.density
+        for (page in 0 until count) {
+            val wrapper = pageIndicator.getChildAt(page) as FrameLayout
+            val current = page == viewPager.currentItem
+            wrapper.layoutParams.height = ((if (current) 72 else 44) * dp).toInt()
+            wrapper.getChildAt(0).apply {
+                setBackgroundResource(if (current) R.drawable.page_dot_active else R.drawable.page_dot)
+                layoutParams.width = (20 * dp).toInt()
+                layoutParams.height = ((if (current) 56 else 20) * dp).toInt()
+            }
+        }
+        pageIndicator.requestLayout()
+    }
+
+    private fun loadButtonConfigurations(focusButtonId: Int? = null) {
         lifecycleScope.launch {
             try {
                 // Check if default buttons need to be created or recreated (language change)
@@ -243,6 +284,9 @@ class MainActivity : AppCompatActivity() {
 
                 // Update pager adapter with new data
                 pagerAdapter.updateData(configs)
+                val focus = configs.indexOfFirst { it.buttonId == focusButtonId }
+                if (focus >= 0) viewPager.setCurrentItem(focus / ButtonPageAdapter.buttonsPerPage(resources), true)
+                updatePageIndicator()
 
                 // Pre-load audio for instant playback
                 configs.forEach { config ->

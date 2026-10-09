@@ -1,6 +1,7 @@
 package org.none.android.adapters
 
 import android.content.res.Configuration
+import android.content.res.Resources
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
@@ -11,9 +12,10 @@ import org.none.android.models.ButtonConfig
 
 /**
  * Adapter for ViewPager2 that displays pages of buttons
- * Each page contains up to 6 buttons in a 2x3 or 3x2 grid
+ * Each page fills its grid: 2x3 in portrait, 4x2 in landscape.
  */
 class ButtonPageAdapter(
+    private val buttonsPerPage: Int,
     private var allButtons: List<ButtonConfig> = emptyList(),
     private var isEditMode: Boolean = false,
     private val onButtonClick: (ButtonConfig) -> Unit,
@@ -21,11 +23,13 @@ class ButtonPageAdapter(
 ) : RecyclerView.Adapter<ButtonPageAdapter.PageViewHolder>() {
 
     companion object {
-        const val BUTTONS_PER_PAGE = 6
+        fun isLandscape(res: Resources) = res.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
+        fun columns(res: Resources) = if (isLandscape(res)) 4 else 2
+        fun buttonsPerPage(res: Resources) = if (isLandscape(res)) 8 else 6
     }
 
     private val pages: List<List<ButtonConfig>>
-        get() = allButtons.chunked(BUTTONS_PER_PAGE)
+        get() = allButtons.chunked(buttonsPerPage)
 
     inner class PageViewHolder(itemView: View) : RecyclerView.ViewHolder(itemView) {
         private val recyclerView: RecyclerView = itemView.findViewById(R.id.recyclerViewPage)
@@ -41,10 +45,7 @@ class ButtonPageAdapter(
                 )
                 recyclerView.adapter = adapter
 
-                // Use 4 columns in landscape, 2 in portrait
-                val isLandscape = itemView.resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE
-                val spanCount = if (isLandscape) 4 else 2
-                recyclerView.layoutManager = GridLayoutManager(itemView.context, spanCount)
+                recyclerView.layoutManager = GridLayoutManager(itemView.context, columns(itemView.resources))
             } else {
                 adapter?.updateData(buttonsForPage)
                 adapter?.setEditMode(isEditMode)

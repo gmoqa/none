@@ -107,4 +107,5 @@
     <string name="configure_title">Configura pulsante</string>
     <string name="section_image">Immagine</string>
     <string name="section_sound">Suono</string>
+    <string name="page_n">Pagina %1$d di %2$d</string>
 </resources>

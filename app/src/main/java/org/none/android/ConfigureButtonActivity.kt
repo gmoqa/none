@@ -528,7 +528,7 @@ class ConfigureButtonActivity : AppCompatActivity() {
                     Toast.makeText(this@ConfigureButtonActivity, getString(R.string.config_saved), Toast.LENGTH_SHORT).show()
 
 
-                    setResult(RESULT_CONFIGURED)
+                    setResult(RESULT_CONFIGURED, Intent().putExtra(EXTRA_BUTTON_ID, buttonId))
                     finish()
                 }
             } catch (e: Exception) {

@@ -117,4 +117,5 @@
     <string name="configure_title">Configurar botão</string>
     <string name="section_image">Imagem</string>
     <string name="section_sound">Som</string>
+    <string name="page_n">Página %1$d de %2$d</string>
 </resources>

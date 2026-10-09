@@ -110,4 +110,5 @@
     <string name="configure_title">إعداد الزر</string>
     <string name="section_image">الصورة</string>
     <string name="section_sound">الصوت</string>
+    <string name="page_n">الصفحة %1$d من %2$d</string>
 </resources>

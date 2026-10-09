@@ -17,7 +17,19 @@
         app:layout_constraintTop_toTopOf="parent"
         app:layout_constraintBottom_toBottomOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintEnd_toEndOf="parent" />
+        app:layout_constraintEnd_toStartOf="@id/pageIndicator" />
+
+    <!-- Page dots on the right edge (only with 2+ pages); tap one to jump to that page -->
+    <LinearLayout
+        android:id="@+id/pageIndicator"
+        android:layout_width="56dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_horizontal"
+        android:orientation="vertical"
+        android:visibility="gone"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintTop_toTopOf="parent" />
 
     <!-- FAB for adding new buttons (visible only in edit mode) -->
     <com.google.android.material.floatingactionbutton.FloatingActionButton

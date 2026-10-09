@@ -105,4 +105,5 @@
     <string name="configure_title">设置按钮</string>
     <string name="section_image">图片</string>
     <string name="section_sound">声音</string>
+    <string name="page_n">第 %1$d 页，共 %2$d 页</string>
 </resources>

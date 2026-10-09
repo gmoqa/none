@@ -108,4 +108,5 @@
     <string name="configure_title">Taste einrichten</string>
     <string name="section_image">Bild</string>
     <string name="section_sound">Ton</string>
+    <string name="page_n">Seite %1$d von %2$d</string>
 </resources>
