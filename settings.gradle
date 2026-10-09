@@ -15,6 +15,6 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "TeaBoard"
+rootProject.name = "None"
 include ':app'
 include ':shared'
